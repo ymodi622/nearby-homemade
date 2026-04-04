@@ -1,19 +1,98 @@
-# React + Vite
+🍱 TiffinAI — Personalized Tiffin Discovery Platform
+📌 Overview
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+TiffinAI is a full-stack web platform designed to help students, hostel residents, and working professionals discover and subscribe to home-style tiffin services based on their personal food preferences.
 
-Currently, two official plugins are available:
+The platform also allows homemakers and small food vendors to onboard as service providers and offer meal subscriptions to nearby users.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Unlike generic food delivery apps, TiffinAI focuses on personalized tiffin matching, making it easier for users to find meals that suit their taste, budget, and lifestyle.
 
-## React Compiler
+🎯 Problem Statement
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The local tiffin ecosystem still faces several practical issues:
 
-## Expanding the ESLint configuration
+No centralized platform to discover nearby tiffin providers
+Heavy dependency on word-of-mouth recommendations
+Difficulty in judging food quality before subscribing
+No personalization based on:
+spice preference
+oil level
+cuisine style
+budget
+Limited digital support for small-scale home food businesses
+💡 Proposed Solution
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+TiffinAI addresses these problems by offering:
 
-# nearby-homemade
-A full-stack platform that connects users with nearby tiffin providers using preference-based matching, structured reviews, and subscription management.
+📍 Location-based tiffin discovery
+🍛 Personalized provider recommendations
+🧾 Subscription-based meal ordering
+⭐ Structured review system
+🏠 Provider onboarding for homemakers and vendors
+
+The platform is designed as a scalable food-tech system where users can find the right tiffin, not just any tiffin.
+
+🎯 Main Goals
+
+- Build a clean and simple food discovery platform
+- Support personalized tiffin recommendations
+- Enable subscription-based meal ordering
+- Provide a better way to connect users with homemade food providers
+
+🛠️ Tech Stack
+
+Frontend
+- React
+- Vite
+- JavaScript
+- CSS / PostCSS
+
+Backend *(planned / integrated separately)*
+- Strapi CMS
+- PostgreSQL
+- REST API
+
+📂 Folder Structure
+
+```bash
+nearby-homemade/
+│
+├── src/
+│   ├── components/       # Reusable UI components
+│   ├── helpers/          # Helper functions / utility logic
+│   ├── screens/          # Main pages / screens
+│   ├── styles/           # Global and custom styles
+│   ├── App.jsx           # Main app component
+│   ├── Context.js        # Global context / state
+│   ├── main.jsx          # Entry point
+│   ├── reportWebVitals.js
+│   └── Router.js         # App routes
+│
+├── .env                  # Environment variables
+├── .gitignore
+├── .prettierrc.js
+├── AGENTS.md
+├── eslint.config.js
+├── index.html
+├── package.json
+├── package-lock.json
+├── postcss.config.js
+├── README.md
+└── vite.config.js
+
+⚙️ Getting Started
+
+Follow these steps to run the project locally.
+
+1. Clone the repository
+git clone https://github.com/ymodi622/nearby-homemade.git
+cd nearby-homemade
+2. Install dependencies
+npm install
+3. Start the development server
+npm run dev
+4. Open in browser
+
+Vite will usually run on:
+
+http://localhost:5173
