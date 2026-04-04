@@ -6,4 +6,4 @@ const globalColors = {
   successColor: "#10B981",
 };
 
-module.exports = globalColors;
+export default globalColors;
