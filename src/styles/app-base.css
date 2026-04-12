@@ -1,3 +1,27 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../../tailwind.config.js";
+
+@layer base {
+  body {
+    @apply font-manrope bg-surface text-on-surface;
+  }
+}
+
+@layer components {
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  .saffron-gradient {
+    background: linear-gradient(135deg, #8e4e14 0%, #f4a261 100%);
+  }
+
+  .signature-glow {
+    background: linear-gradient(135deg, #8e4e14 0%, #f4a261 100%);
+  }
+
+  .active-nav-border {
+    border-bottom: 2px solid #8e4e14;
+    padding-bottom: 4px;
+  }
+}
