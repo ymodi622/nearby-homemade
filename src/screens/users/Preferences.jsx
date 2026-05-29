@@ -3,21 +3,7 @@ import Header from "../../components/layout/Header";
 import Footer from "../../components/layout/Footer";
 import { useNavigate } from "react-router-dom";
 import constants from "../../helpers/constants";
-
-function injectAssets() {
-  if (!document.getElementById('manrope-font')) {
-    const l = document.createElement('link');
-    l.id = 'manrope-font'; l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap';
-    document.head.appendChild(l);
-  }
-  if (!document.getElementById('material-icons')) {
-    const l = document.createElement('link');
-    l.id = 'material-icons'; l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap';
-    document.head.appendChild(l);
-  }
-}
+import { injectAssets } from '../../helpers/injectAssets';
 
 const Preferences = () => {
   const [mealType, setMealType] = useState('both');

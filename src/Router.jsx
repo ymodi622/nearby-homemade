@@ -16,13 +16,14 @@ const Review = lazy(() => import("./screens/users/Review"));
 const ProviderOverview = lazy(() => import("./screens/providers/Overview"));
 const ProviderOnboarding = lazy(() => import("./screens/providers/OnBoarding"));
 const BusinessDetails = lazy(() => import("./screens/providers/BusinessDetails"));
-const MenuAndPlans = lazy(() => import("./screens/providers/MenuAndPlans"));
+// const MenuAndPlans = lazy(() => import("./screens/providers/MenuAndPlans"));
 const Verification = lazy(() => import("./screens/providers/Verification"));
 const ProviderProfile = lazy(() => import("./screens/providers/Profile"));
 const UserProfile = lazy(() => import("./screens/users/Profile"));
 const Preferences = lazy(() => import("./screens/users/Preferences"));
 const CreatePlan = lazy(() => import("./screens/providers/CreatePlan"));
 const MenuManagement = lazy(() => import("./screens/providers/MenuManagement"));
+const Subscriptions = lazy(() => import("./screens/providers/Subscriptions"));
 
 const SuspenseWrapper = ({ component }) => <Suspense fallback={<Loading alwaysLoading />}>{component}</Suspense>;
 
@@ -41,13 +42,13 @@ const Router = () => {
       <Route path={constants.route.providerOverview} element={<SuspenseWrapper component={<ProviderOverview />} />} />
       <Route path={constants.route.providerOnboarding} element={<SuspenseWrapper component={<ProviderOnboarding />} />} />
       <Route path={constants.route.businessDetails} element={<SuspenseWrapper component={<BusinessDetails />} />} />
-      <Route path={constants.route.menuAndPlans} element={<SuspenseWrapper component={<MenuAndPlans />} />} />
       <Route path={constants.route.verification} element={<SuspenseWrapper component={<Verification />} />} />
       <Route path={constants.route.preferences} element={<SuspenseWrapper component={<Preferences />} />} />
       <Route path={constants.route.userProfile} element={<SuspenseWrapper component={<UserProfile />} />} />
       <Route path={constants.route.providerProfile} element={<SuspenseWrapper component={<ProviderProfile />} />} />
       <Route path={constants.route.createPlan} element={<SuspenseWrapper component={<CreatePlan />} />} />
       <Route path={constants.route.menuManagement} element={<SuspenseWrapper component={<MenuManagement />} />} />
+      <Route path={constants.route.subscriptions} element={<SuspenseWrapper component={<Subscriptions />} />} />
     </Routes>
   );
 };

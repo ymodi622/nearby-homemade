@@ -1,10 +1,15 @@
-import { memo, useState } from 'react';
+import { memo, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import constants from '../../helpers/constants';
+import { injectAssets } from '../../helpers/injectAssets';
 
 const Signup = () => {
   const navigate = useNavigate();
   const [role, setRole] = useState('customer'); // 'customer' | 'provider'
+
+  useEffect(() => {
+    injectAssets();
+  }, []);
 
   return (
     <div className="relative min-h-screen flex items-center justify-center font-manrope overflow-hidden bg-surface selection:bg-primary/20 selection:text-primary">

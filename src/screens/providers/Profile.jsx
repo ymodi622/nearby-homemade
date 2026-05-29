@@ -4,15 +4,7 @@ import Footer from '../../components/layout/Footer';
 import ProfileEditor from '../../components/common/ProfileEditor';
 import { useNavigate } from 'react-router-dom';
 import constants from '../../helpers/constants';
-
-function injectAssets() {
-  if (!document.getElementById('manrope-font')) {
-    const l = document.createElement('link');
-    l.id = 'manrope-font'; l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap';
-    document.head.appendChild(l);
-  }
-}
+import { injectAssets } from '../../helpers/injectAssets';
 
 const ProviderProfile = () => {
   const navigate = useNavigate();

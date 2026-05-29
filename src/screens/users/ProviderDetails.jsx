@@ -1,30 +1,7 @@
 import { memo,  useEffect } from 'react';
 import Header from '../../components/layout/Header';
 import Footer from '../../components/layout/Footer';
-
-function injectAssets() {
-  if (!document.getElementById('manrope-font')) {
-    const l = document.createElement('link');
-    l.id = 'manrope-font'; l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap';
-    document.head.appendChild(l);
-  }
-  if (!document.getElementById('material-icons')) {
-    const l = document.createElement('link');
-    l.id = 'material-icons'; l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap';
-    document.head.appendChild(l);
-  }
-  if (!document.getElementById('tiffin-styles')) {
-    const style = document.createElement('style');
-    style.id = 'tiffin-styles';
-    style.textContent = `
-      body { font-family: 'Manrope', sans-serif; }
-      .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-    `;
-    document.head.appendChild(style);
-  }
-}
+import { injectAssets } from '../../helpers/injectAssets';
 
 
 

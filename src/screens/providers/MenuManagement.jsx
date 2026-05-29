@@ -2,29 +2,8 @@ import { memo,  useState, useEffect } from 'react';
 import Sidebar from '../../components/layout/sidebar/Sidebar';
 import { useNavigate } from 'react-router-dom';
 import constants from '../../helpers/constants';
-
-function injectAssets() {
-  if (!document.getElementById('manrope-font')) {
-    const l = document.createElement('link');
-    l.id = 'manrope-font'; l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap';
-    document.head.appendChild(l);
-  }
-  if (!document.getElementById('material-icons')) {
-    const l = document.createElement('link');
-    l.id = 'material-icons'; l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap';
-    document.head.appendChild(l);
-  }
-}
-
-const NAV_ITEMS = [
-    { id: 'overview',    icon: 'dashboard',        label: 'Overview' },
-    { id: 'orders',      icon: 'receipt_long',     label: 'Orders' },
-    { id: 'menu',        icon: 'restaurant_menu',  label: 'Menu Management' },
-    { id: 'reviews',     icon: 'star',             label: 'Reviews' },
-    { id: 'availability',icon: 'toggle_on',        label: 'Availability' },
-];
+import { injectAssets } from '../../helpers/injectAssets';
+import { PROVIDER_NAV_ITEMS, handleProviderTabChange } from '../../helpers/providerNav';
 
 const MENU_PLANS = [
   {
@@ -62,11 +41,9 @@ const MenuManagement = () => {
     <div className="bg-surface text-on-surface flex min-h-screen font-manrope">
       {/* Sidebar */}
       <Sidebar 
-        navItems={NAV_ITEMS}
+        navItems={PROVIDER_NAV_ITEMS}
         activeTab="menu"
-        onTabChange={(id) => {
-            if (id === 'overview') navigate(constants.route.providerOverview);
-        }}
+        onTabChange={(id) => handleProviderTabChange(navigate, id)}
       />
 
       {/* Main Content */}

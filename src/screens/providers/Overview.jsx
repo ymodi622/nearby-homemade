@@ -1,43 +1,12 @@
-import { memo,  useState, useEffect } from 'react';
+import { memo,  useState, useEffect, useContext } from 'react';
 import Sidebar from '../../components/layout/sidebar/Sidebar';
 import { useNavigate } from 'react-router-dom';
 import constants from '../../helpers/constants';
-
-function injectAssets() {
-  if (!document.getElementById('manrope-font')) {
-    const l = document.createElement('link');
-    l.id = 'manrope-font'; l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap';
-    document.head.appendChild(l);
-  }
-  if (!document.getElementById('material-icons')) {
-    const l = document.createElement('link');
-    l.id = 'material-icons'; l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap';
-    document.head.appendChild(l);
-  }
-  if (!document.getElementById('tiffin-styles')) {
-    const style = document.createElement('style');
-    style.id = 'tiffin-styles';
-    style.textContent = `
-      body { font-family: 'Manrope', sans-serif; }
-      .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-    `;
-    document.head.appendChild(style);
-  }
-}
-
-
+import { Context } from '../../Context';
+import { injectAssets } from '../../helpers/injectAssets';
+import { PROVIDER_NAV_ITEMS, handleProviderTabChange } from '../../helpers/providerNav';
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
-
-const NAV_ITEMS = [
-  { id: 'overview',    icon: 'dashboard',        label: 'Overview' },
-  { id: 'orders',      icon: 'receipt_long',     label: 'Orders' },
-  { id: 'menu',        icon: 'restaurant_menu',  label: 'Menu Management' },
-  { id: 'reviews',     icon: 'star',             label: 'Reviews' },
-  { id: 'availability',icon: 'toggle_on',        label: 'Availability' },
-];
 
 const STATS = [
   {
@@ -121,6 +90,7 @@ const RATER_AVATARS = [
 const ProviderDashboard = () => {
   const [activeNav, setActiveNav] = useState('overview');
   const navigate = useNavigate();
+  const { isOnline } = useContext(Context);
 
   useEffect(() => { injectAssets(); }, []);
 
@@ -129,20 +99,9 @@ const ProviderDashboard = () => {
 
       {/* ── Sidebar ── */}
       <Sidebar 
-        navItems={NAV_ITEMS}
-        activeTab={activeNav}
-        onTabChange={setActiveNav}
-        bottomAddon={
-          <button className="w-full bg-secondary text-on-secondary py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-secondary/20 hover:scale-[1.02] active:scale-95 transition-transform">
-            <span
-              className="material-symbols-outlined text-sm"
-              style={{ fontVariationSettings: "'FILL' 1" }}
-            >
-              fiber_manual_record
-            </span>
-            Go Online
-          </button>
-        }
+        navItems={PROVIDER_NAV_ITEMS}
+        activeTab="overview"
+        onTabChange={(id) => handleProviderTabChange(navigate, id)}
       />
 
       {/* ── Main Content ── */}
@@ -154,7 +113,9 @@ const ProviderDashboard = () => {
             <h2 className="text-3xl font-extrabold tracking-tight text-on-surface">Kitchen Dashboard</h2>
             <p className="text-on-surface-variant font-medium">
               Welcome back, Chef Amara. Your kitchen is currently{' '}
-              <span className="text-secondary font-bold">Online</span>.
+              <span className={`${isOnline ? 'text-secondary' : 'text-rose-500'} font-bold`}>
+                {isOnline ? 'Online' : 'Offline'}
+              </span>.
             </p>
           </div>
           <div className="flex items-center gap-4">

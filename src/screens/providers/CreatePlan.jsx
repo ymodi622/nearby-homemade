@@ -1,34 +1,16 @@
-import React, { memo,  useState, useEffect } from "react";
+import React, { memo, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import constants from "../../helpers/constants";
-import Header from "../../components/layout/Header";
-import Footer from "../../components/layout/Footer";
-
-function injectAssets() {
-  if (!document.getElementById("manrope-font")) {
-    const l = document.createElement("link");
-    l.id = "manrope-font";
-    l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap";
-    document.head.appendChild(l);
-  }
-  if (!document.getElementById("material-icons")) {
-    const l = document.createElement("link");
-    l.id = "material-icons";
-    l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap";
-    document.head.appendChild(l);
-  }
-}
+import StepWizard from "../../components/common/StepWizard";
 
 const STEPS = [
-  { id: "basic", title: "Basic Info", icon: "description" },
-  { id: "pricing", title: "Pricing", icon: "payments" },
-  { id: "menu", title: "Menu", icon: "restaurant_menu" },
-  { id: "attributes", title: "Attributes", icon: "star", isUSP: true },
-  { id: "availability", title: "Availability", icon: "event_available" },
-  { id: "media", title: "Media", icon: "photo_library" },
-  { id: "review", title: "Review", icon: "task_alt" },
+  { id: "basic", title: "Basic Info", icon: "description", description: "Let's start with the basics of your tiffin plan." },
+  { id: "pricing", title: "Pricing", icon: "payments", description: "Decide how you want to charge your subscribers." },
+  { id: "menu", title: "Menu", icon: "restaurant_menu", description: "Configure the contents of your daily meals." },
+  { id: "attributes", title: "Attributes", icon: "star", description: "Tell us about the ingredients and cooking style.", isUSP: true },
+  { id: "availability", title: "Availability", icon: "event_available", description: "Set your production limits and flexibility." },
+  { id: "media", title: "Media", icon: "photo_library", description: "Visuals help in building trust with customers." },
+  { id: "review", title: "Review", icon: "task_alt", description: "Almost done! Double-check everything." },
 ];
 
 const CreatePlan = () => {
@@ -71,12 +53,36 @@ const CreatePlan = () => {
   });
 
   useEffect(() => {
-    injectAssets();
     window.scrollTo(0, 0);
   }, [currentStep]);
 
   const handleInputChange = (field, value) => {
     setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleImageUpload = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const newImages = [...formData.images];
+      const nextIndex = newImages.indexOf(null);
+      if (nextIndex !== -1) {
+        newImages[nextIndex] = reader.result;
+        handleInputChange("images", newImages);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleRemoveImage = (indexToRemove) => {
+    const activeImages = formData.images.filter((img, idx) => idx !== indexToRemove && img !== null);
+    const newImages = [...activeImages];
+    while (newImages.length < 10) {
+      newImages.push(null);
+    }
+    handleInputChange("images", newImages);
   };
 
   const handleNext = () => {
@@ -540,7 +546,8 @@ const CreatePlan = () => {
              </div>
           </div>
         );
-      case "media":
+      case "media": {
+        const uploadedImages = formData.images.filter(img => img !== null);
         return (
           <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4">
             <div className="text-center space-y-2 mb-10">
@@ -548,36 +555,68 @@ const CreatePlan = () => {
               <p className="text-sm text-on-surface-variant">Add up to 10 high-quality photos to build trust.</p>
             </div>
 
-            <div className="space-y-4">
-              {/* Stacked photo display */}
-              <div className="flex flex-col gap-4">
-                {formData.images.map((img, idx) => (
-                  <div key={idx} className={`relative flex items-center justify-between p-6 rounded-[2rem] border-2 transition-all ${img ? 'bg-white border-primary/20 shadow-md' : 'bg-surface-container-low border-dashed border-outline-variant/30 hover:border-primary/40 cursor-pointer'}`}>
-                    <div className="flex items-center gap-6">
-                      <div className={`w-20 h-20 rounded-2xl flex items-center justify-center overflow-hidden ${img ? 'bg-primary/5' : 'bg-white shadow-inner'}`}>
-                         {img ? (
-                            <img src={img} className="w-full h-full object-cover" alt={`Food ${idx + 1}`} />
-                         ) : (
-                            <span className="material-symbols-outlined text-outline-variant text-3xl">add_a_photo</span>
-                         )}
-                      </div>
-                      <div>
-                        <span className="text-[10px] font-black uppercase tracking-widest text-primary block mb-1">PHOTO #{idx + 1}</span>
-                        <span className="font-bold text-sm text-on-surface-variant">{img ? 'Image Uploaded' : 'Empty Slot'}</span>
-                      </div>
-                    </div>
-                    {img ? (
-                       <button className="w-12 h-12 rounded-full bg-red-50 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">
-                          <span className="material-symbols-outlined">delete</span>
-                       </button>
-                    ) : (
-                       <div className="flex flex-col items-end">
-                         <span className="text-[10px] font-black uppercase text-primary/60">Click to Upload</span>
-                         <span className="text-[8px] text-on-surface-variant/60">JPG or PNG (max 5MB)</span>
-                       </div>
-                    )}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {/* Left Column: Stacked Previews of Uploaded Images */}
+              <div className="space-y-4">
+                <h4 className="text-xs font-black uppercase tracking-widest text-on-surface-variant ml-1">Uploaded Previews</h4>
+                {uploadedImages.length === 0 ? (
+                  <div className="p-8 border-2 border-dashed border-outline-variant/20 rounded-[2rem] text-center text-on-surface-variant/60 text-sm italic">
+                    No photos uploaded yet.
                   </div>
-                ))}
+                ) : (
+                  <div className="space-y-3 max-h-[400px] overflow-y-auto pr-2">
+                    {uploadedImages.map((img, idx) => (
+                      <div key={idx} className="relative flex items-center justify-between p-4 bg-white border-2 border-primary/10 rounded-2xl shadow-sm transition-all animate-in fade-in">
+                        <div className="flex items-center gap-4">
+                          <div className="w-16 h-16 rounded-xl flex items-center justify-center overflow-hidden bg-primary/5 border border-outline-variant/10">
+                            <img src={img} className="w-full h-full object-cover" alt={`Food Preview ${idx + 1}`} />
+                          </div>
+                          <div>
+                            <span className="text-[10px] font-black uppercase tracking-widest text-primary block mb-0.5">PHOTO #{idx + 1}</span>
+                            <span className="font-bold text-xs text-on-surface-variant">Image Uploaded</span>
+                          </div>
+                        </div>
+                        <button 
+                          onClick={() => handleRemoveImage(idx)}
+                          className="w-10 h-10 rounded-full bg-red-50 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all"
+                        >
+                          <span className="material-symbols-outlined text-lg">delete</span>
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Right Column: Upload UI */}
+              <div className="space-y-4">
+                <h4 className="text-xs font-black uppercase tracking-widest text-on-surface-variant ml-1 font-medium">Upload Area</h4>
+                {uploadedImages.length < 10 ? (
+                  <div>
+                    <label className="relative flex flex-col items-center justify-center p-10 bg-surface-container-low border-2 border-dashed border-outline-variant/30 hover:border-primary/40 rounded-[2rem] cursor-pointer transition-all min-h-[220px] text-center">
+                      <input 
+                        type="file" 
+                        accept="image/*" 
+                        className="hidden" 
+                        onChange={handleImageUpload} 
+                      />
+                      <div className="w-16 h-16 rounded-full bg-white shadow-sm flex items-center justify-center mb-4 text-primary">
+                        <span className="material-symbols-outlined text-3xl">add_a_photo</span>
+                      </div>
+                      <span className="text-[10px] font-black uppercase tracking-widest text-primary block mb-1">
+                        PHOTO #{uploadedImages.length + 1}
+                      </span>
+                      <span className="font-bold text-sm text-on-surface-variant">Click to Upload</span>
+                      <span className="text-[10px] text-on-surface-variant/60 mt-1">JPG or PNG (max 5MB)</span>
+                    </label>
+                  </div>
+                ) : (
+                  <div className="p-8 bg-green-50 border border-green-200 rounded-[2rem] text-center">
+                    <span className="material-symbols-outlined text-green-600 text-4xl mb-2">task_alt</span>
+                    <p className="font-bold text-green-800">Maximum photos uploaded!</p>
+                    <p className="text-xs text-green-700/80 mt-1">You have uploaded all 10 photos. Remove some if you want to replace them.</p>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -592,6 +631,7 @@ const CreatePlan = () => {
             </div>
           </div>
         );
+      }
       case "review":
         return (
           <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4">
@@ -667,87 +707,16 @@ const CreatePlan = () => {
   };
 
   return (
-    <div className="light bg-surface text-on-surface min-h-screen font-manrope">
-      <Header 
-        variant="onboarding"
-        actions={[
-          { label: "Cancel", onClick: () => navigate(-1), variant: "text" }
-        ]}
-      />
-
-      <main className="max-w-4xl mx-auto px-6 py-12">
-        {/* Step-by-Step Navigation */}
-        <div className="mb-12">
-          <div className="flex justify-between mb-4">
-            {STEPS.map((step, idx) => (
-              <div 
-                key={step.id} 
-                className={`flex flex-col items-center gap-2 transition-all duration-500 ${idx === currentStep ? 'scale-110' : idx < currentStep ? 'opacity-100' : 'opacity-30'}`}
-              >
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold transition-colors ${idx === currentStep ? 'bg-primary text-white shadow-lg' : idx < currentStep ? 'bg-primary/20 text-primary' : 'bg-surface-container-high text-on-surface-variant'}`}>
-                  <span className="material-symbols-outlined">{idx < currentStep ? 'check' : step.icon}</span>
-                </div>
-                <span className={`text-[10px] font-black uppercase tracking-tighter hidden md:block ${idx === currentStep ? 'text-primary' : 'text-on-surface-variant'}`}>{step.title}</span>
-              </div>
-            ))}
-          </div>
-          <div className="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-            <div 
-              className="h-full bg-primary transition-all duration-700 ease-out"
-              style={{ width: `${stepPercentage}%` }}
-            />
-          </div>
-        </div>
-
-        {/* Editorial Header */}
-        <div className="mb-10 text-center">
-          <h1 className="text-4xl font-extrabold tracking-tight text-on-surface mb-2">
-            {STEPS[currentStep].title}
-          </h1>
-          <p className="text-on-surface-variant">
-            {currentStep === 0 && "Let's start with the basics of your tiffin plan."}
-            {currentStep === 1 && "Decide how you want to charge your subscribers."}
-            {currentStep === 2 && "Configure the contents of your daily meals."}
-            {currentStep === 3 && "Tell us about the ingredients and cooking style."}
-            {currentStep === 4 && "Set your production limits and flexibility."}
-            {currentStep === 5 && "Visuals help in building trust with customers."}
-            {currentStep === 6 && "Almost done! Double-check everything."}
-          </p>
-        </div>
-
-        {/* Form Container */}
-        <div className="bg-white rounded-[3rem] p-10 shadow-2xl shadow-surface-container-high/50 border border-outline-variant/10">
-          {renderStepContent()}
-
-          {/* Form Actions */}
-          <div className="mt-12 flex items-center justify-between gap-6">
-            <button 
-              onClick={handleBack}
-              disabled={currentStep === 0}
-              className={`flex items-center gap-2 px-6 py-4 rounded-2xl font-bold transition-all ${currentStep === 0 ? 'opacity-0 pointer-events-none' : 'text-on-surface-variant hover:bg-surface-container-low'}`}
-            >
-              <span className="material-symbols-outlined">west</span> Back
-            </button>
-            <button 
-              onClick={currentStep === STEPS.length - 1 ? () => navigate(constants.route.menuManagement) : handleNext}
-              className="flex-1 md:flex-none px-12 py-5 bg-on-surface text-surface rounded-2xl font-black text-lg shadow-xl hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-3"
-            >
-              {currentStep === STEPS.length - 1 ? 'Publish Plan' : 'Continue'}
-              <span className="material-symbols-outlined">{currentStep === STEPS.length - 1 ? 'rocket' : 'east'}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Helpful Tip */}
-        <div className="mt-12 text-center p-8">
-           <p className="text-sm text-on-surface-variant font-medium max-w-lg mx-auto italic">
-            "High protein and low oil tags are currently trending among office workers in your area."
-           </p>
-        </div>
-      </main>
-
-      <Footer variant="onboarding" className="mt-12" />
-    </div>
+    <StepWizard
+      steps={STEPS}
+      currentStep={currentStep}
+      onNext={currentStep === STEPS.length - 1 ? () => navigate(constants.route.menuManagement) : handleNext}
+      onBack={handleBack}
+      onCancel={() => navigate(-1)}
+      helpfulTip='"High protein and low oil tags are currently trending among office workers in your area."'
+    >
+      {renderStepContent()}
+    </StepWizard>
   );
 }
 

@@ -5,15 +5,7 @@ import Sidebar from '../../components/layout/sidebar/Sidebar';
 import ProfileEditor from '../../components/common/ProfileEditor';
 import { useNavigate } from 'react-router-dom';
 import constants from '../../helpers/constants';
-
-function injectAssets() {
-  if (!document.getElementById('manrope-font')) {
-    const l = document.createElement('link');
-    l.id = 'manrope-font'; l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap';
-    document.head.appendChild(l);
-  }
-}
+import { injectAssets } from '../../helpers/injectAssets';
 
 const USER_NAV_ITEMS = [
   { id: 'profile', icon: 'person_edit', label: 'Edit Profile' },
