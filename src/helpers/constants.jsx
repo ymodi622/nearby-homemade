@@ -16,15 +16,16 @@ const constants = {
     registration: "/sign-up",
     discovery: "/discovery",
     checkout: "/checkout",
-    myOrders: "/my-orders",
+    dashboard: "/dashboard",
     providerDetails: "/provider-details",
     review: "/review",
     providerOverview: "/provider/overview",
     providerOnboarding: "/provider/onboarding",
     businessDetails: "/provider/business-details",
     verification: "/provider/verification",
-    preferences: "/preferences",
-    userProfile: "/profile/user",
+    settings: "/settings",
+    notifications: "/notifications",
+    reports: "/reports",
     providerProfile: "/profile/provider",
     createPlan: "/provider/create-plan",
     menuManagement: "/provider/menu-management",
@@ -37,7 +38,7 @@ const constants = {
       { value: "PUT", label: "PUT" },
       { value: "POST", label: "POST" },
     ],
-  }
+  },
 };
 
 export default constants;

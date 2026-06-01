@@ -1,6 +1,6 @@
-import { memo } from 'react';
-import { useNavigate } from 'react-router-dom';
-import constants from '../../../helpers/constants';
+import { memo } from "react";
+import { useNavigate } from "react-router-dom";
+import constants from "../../../helpers/constants";
 
 const CTA = () => {
   const navigate = useNavigate();
@@ -21,19 +21,19 @@ const CTA = () => {
             <span className="material-symbols-outlined text-inverse-primary text-3xl font-light">restaurant</span>
           </div>
           <h2 className="text-4xl lg:text-6xl font-extrabold mb-6 text-inverse-on-surface font-headline leading-tight">
-            Ready for a Taste <br/> <span className="italic font-serif text-inverse-primary">of Home?</span>
+            Ready for a Taste <br /> <span className="italic font-serif text-inverse-primary">of Home?</span>
           </h2>
           <p className="text-inverse-on-surface/80 text-lg mb-12 font-body leading-relaxed">
             Join thousands of students and professionals who have already found their perfect tiffin match.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4 w-full sm:w-auto">
-            <button 
+            <button
               onClick={() => navigate(constants.route.discovery)}
               className="bg-inverse-on-surface text-inverse-surface px-10 py-5 rounded-2xl font-bold text-lg hover:bg-white hover:scale-105 transition-all duration-300 shadow-xl w-full sm:w-auto"
             >
               Start Matching
             </button>
-            <button 
+            <button
               onClick={() => navigate(constants.route.providerOnboarding)}
               className="bg-white/10 backdrop-blur-md text-inverse-on-surface border border-white/20 px-10 py-5 rounded-2xl font-bold text-lg hover:bg-white/20 transition-all duration-300 w-full sm:w-auto"
             >

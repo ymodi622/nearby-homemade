@@ -1,22 +1,25 @@
-import { memo,  useEffect, useState } from "react";
-import Header from "../../components/layout/Header";
+import { memo, useEffect, useState } from "react";
+
 import Footer from "../../components/layout/Footer";
-import { injectAssets } from '../../helpers/injectAssets';
+import Header from "../../components/layout/Header";
+import { injectAssets } from "../../helpers/injectAssets";
 
 const Review = () => {
   const [rating, setRating] = useState(4);
   const [hoverRating, setHoverRating] = useState(0);
 
-  useEffect(() => { injectAssets(); }, []);
+  useEffect(() => {
+    injectAssets();
+  }, []);
 
   return (
     <div className="bg-[#FFF8F1] font-manrope text-[#1E1B17] min-h-screen antialiased">
-      <Header 
+      <Header
         rightAddon={
           <div className="flex items-center gap-6 text-[#8E4E14]">
             <span className="material-symbols-outlined cursor-pointer hover:scale-110 transition-transform">notifications</span>
             <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center cursor-pointer border-2 border-primary/20 border-white">
-               <span className="material-symbols-outlined text-primary text-2xl">person</span>
+              <span className="material-symbols-outlined text-primary text-2xl">person</span>
             </div>
           </div>
         }
@@ -42,13 +45,13 @@ const Review = () => {
         <div className="relative bg-white rounded-[3rem] shadow-[0_40px_100px_rgba(142,78,20,0.08)] border border-[#8E4E14]/5 overflow-hidden">
           {/* Header Image Strip */}
           <div className="h-2 bg-gradient-to-r from-primary via-secondary to-primary-container"></div>
-          
+
           <div className="p-8 md:p-14 space-y-12">
             {/* Visual Header */}
             <div className="flex flex-col md:flex-row gap-8 items-center border-b border-outline-variant/10 pb-12">
               <div className="w-24 h-24 rounded-3xl overflow-hidden shadow-xl shadow-primary/10 rotate-3">
-                <img 
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo8HPyLVGBwjuow4uzxb4fG2gdkqO99wZ40DjnHh32SOz5xrR4OPZou-2R-ly3mKM79bIDA-9OulcEYeldkbCLG6Al6Azv_Umf9hG9BDHUMcntMZcGpEebv-ceTY_8MNoZo3mbAekbTq_OuxkbRM3OapKFSLRGZQWmUzxtGRzGdLpntRG_5KycQAx3DcK7NoootexkmVz_avXEDsa0qx5sPQl7v5tUgDfGZv0nce7OsnsRAYcKECLV4sQM_tnEQUQRwHNxRH5mdWNf" 
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo8HPyLVGBwjuow4uzxb4fG2gdkqO99wZ40DjnHh32SOz5xrR4OPZou-2R-ly3mKM79bIDA-9OulcEYeldkbCLG6Al6Azv_Umf9hG9BDHUMcntMZcGpEebv-ceTY_8MNoZo3mbAekbTq_OuxkbRM3OapKFSLRGZQWmUzxtGRzGdLpntRG_5KycQAx3DcK7NoootexkmVz_avXEDsa0qx5sPQl7v5tUgDfGZv0nce7OsnsRAYcKECLV4sQM_tnEQUQRwHNxRH5mdWNf"
                   alt="Meal"
                   className="w-full h-full object-cover"
                 />
@@ -62,9 +65,7 @@ const Review = () => {
 
             {/* Stars Selection */}
             <section className="text-center space-y-6">
-              <label className="text-xs font-black tracking-[0.2em] uppercase text-[#8E4E14]/60">
-                Rate your overall experience
-              </label>
+              <label className="text-xs font-black tracking-[0.2em] uppercase text-[#8E4E14]/60">Rate your overall experience</label>
               <div className="flex justify-center gap-1">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <button
@@ -74,15 +75,13 @@ const Review = () => {
                     onClick={() => setRating(star)}
                     className="p-1 group transition-all"
                   >
-                    <span 
+                    <span
                       className={`material-symbols-outlined text-6xl transition-all duration-300 ${
-                        star <= (hoverRating || rating) 
-                        ? 'text-primary' 
-                        : 'text-outline-variant/30'
+                        star <= (hoverRating || rating) ? "text-primary" : "text-outline-variant/30"
                       }`}
-                      style={{ 
+                      style={{
                         fontVariationSettings: star <= (hoverRating || rating) ? "'FILL' 1" : "'FILL' 0",
-                        transform: star <= (hoverRating || rating) ? 'scale(1.1)' : 'scale(1)'
+                        transform: star <= (hoverRating || rating) ? "scale(1.1)" : "scale(1)",
                       }}
                     >
                       star
@@ -91,7 +90,7 @@ const Review = () => {
                 ))}
               </div>
               <p className="font-black text-primary text-xl tracking-tight">
-                {rating === 5 ? 'Perfect!' : rating === 4 ? 'Great!' : rating === 3 ? 'Good' : rating === 2 ? 'Could be better' : 'Poor'}
+                {rating === 5 ? "Perfect!" : rating === 4 ? "Great!" : rating === 3 ? "Good" : rating === 2 ? "Could be better" : "Poor"}
               </p>
             </section>
 
@@ -102,8 +101,11 @@ const Review = () => {
                   <label className="text-xs font-black uppercase tracking-[0.15em] text-[#8E4E14]/60">Spice Level</label>
                   <span className="text-xs font-bold text-primary">Balanced</span>
                 </div>
-                <input 
-                  type="range" min="1" max="5" defaultValue="3"
+                <input
+                  type="range"
+                  min="1"
+                  max="5"
+                  defaultValue="3"
                   className="w-full h-1.5 bg-[#F2E8DF] rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:rounded-full"
                 />
               </section>
@@ -113,8 +115,11 @@ const Review = () => {
                   <label className="text-xs font-black uppercase tracking-[0.15em] text-[#8E4E14]/60">Oil Content</label>
                   <span className="text-xs font-bold text-primary">Healthy</span>
                 </div>
-                <input 
-                  type="range" min="1" max="5" defaultValue="2"
+                <input
+                  type="range"
+                  min="1"
+                  max="5"
+                  defaultValue="2"
                   className="w-full h-1.5 bg-[#F2E8DF] rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:rounded-full"
                 />
               </section>
@@ -122,8 +127,11 @@ const Review = () => {
               <section className="md:col-span-2 space-y-4">
                 <label className="text-xs font-black uppercase tracking-[0.15em] text-[#8E4E14]/60">What did you like most?</label>
                 <div className="flex flex-wrap gap-2">
-                  {['Packaging', 'Flavor', 'Portion Size', 'Freshness', 'Delivery Speed'].map(tag => (
-                    <button key={tag} className="px-5 py-2 rounded-full border border-outline-variant/20 text-sm font-bold hover:bg-primary-container/20 hover:border-primary transition-all">
+                  {["Packaging", "Flavor", "Portion Size", "Freshness", "Delivery Speed"].map((tag) => (
+                    <button
+                      key={tag}
+                      className="px-5 py-2 rounded-full border border-outline-variant/20 text-sm font-bold hover:bg-primary-container/20 hover:border-primary transition-all"
+                    >
                       {tag}
                     </button>
                   ))}
@@ -135,7 +143,7 @@ const Review = () => {
                   <span className="material-symbols-outlined text-[#8E4E14] text-lg">edit_note</span>
                   <label className="text-xs font-black uppercase tracking-[0.15em] text-[#8E4E14]/60">Share more details (Optional)</label>
                 </div>
-                <textarea 
+                <textarea
                   rows="4"
                   placeholder="Tell us about the texture, spice, or anything else..."
                   className="w-full bg-[#FFF8F1] border-2 border-transparent rounded-[2rem] p-6 focus:border-primary/20 focus:bg-white outline-none transition-all font-medium placeholder:text-on-surface-variant/40"
@@ -155,7 +163,9 @@ const Review = () => {
         <div className="mt-12 text-center flex items-center justify-center gap-4 text-on-surface-variant/60">
           <div className="h-px w-12 bg-outline-variant/20"></div>
           <span className="text-xs font-bold flex items-center gap-2">
-            <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>verified_user</span>
+            <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>
+              verified_user
+            </span>
             Your review will be public to help the community
           </span>
           <div className="h-px w-12 bg-outline-variant/20"></div>
@@ -165,5 +175,5 @@ const Review = () => {
       <Footer />
     </div>
   );
-}
+};
 export default memo(Review);

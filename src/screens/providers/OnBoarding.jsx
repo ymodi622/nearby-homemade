@@ -19,8 +19,7 @@ const OnBoarding = () => {
         <span className="text-primary italic">to the digital world.</span>
       </h1>
       <p className="text-xl text-on-surface-variant max-w-2xl leading-relaxed">
-        Let's set up your profile. This information helps hungry subscribers
-        find your unique homemade meals.
+        Let's set up your profile. This information helps hungry subscribers find your unique homemade meals.
       </p>
     </div>
   );
@@ -31,23 +30,21 @@ const OnBoarding = () => {
       links: [
         { label: "Provider Forum", href: "#" },
         { label: "Success Stories", href: "#" },
-        { label: "Help Center", href: "#" }
-      ]
+        { label: "Help Center", href: "#" },
+      ],
     },
     {
       title: "Legal",
       links: [
         { label: "Privacy Policy", href: "#" },
         { label: "Terms of Service", href: "#" },
-        { label: "Food Safety", href: "#" }
-      ]
+        { label: "Food Safety", href: "#" },
+      ],
     },
     {
       title: "Contact",
-      links: [
-        { label: "support@tiffinai.com", href: "mailto:support@tiffinai.com" }
-      ]
-    }
+      links: [{ label: "support@tiffinai.com", href: "mailto:support@tiffinai.com" }],
+    },
   ];
 
   return (
@@ -74,16 +71,12 @@ const OnBoarding = () => {
       <div className="max-w-2xl mx-auto">
         <section className="bg-surface-container-low rounded-3xl p-8 shadow-sm">
           <h2 className="text-xl font-bold mb-8 flex items-center gap-2">
-            <span className="material-symbols-outlined text-primary">
-              storefront
-            </span>
+            <span className="material-symbols-outlined text-primary">storefront</span>
             Basic Information
           </h2>
           <div className="grid grid-cols-1 gap-6">
             <div className="space-y-2">
-              <label className="text-xs font-black tracking-widest uppercase text-on-surface-variant ml-1">
-                Provider Name
-              </label>
+              <label className="text-xs font-black tracking-widest uppercase text-on-surface-variant ml-1">Provider Name</label>
               <input
                 className="w-full bg-surface-container-lowest border-outline-variant/20 border-2 rounded-2xl p-4 text-lg focus:ring-primary focus:border-primary transition-all outline-none"
                 placeholder="e.g. Maria Rodriguez"
@@ -91,9 +84,7 @@ const OnBoarding = () => {
               />
             </div>
             <div className="space-y-2">
-              <label className="text-xs font-black tracking-widest uppercase text-on-surface-variant ml-1">
-                Kitchen Name
-              </label>
+              <label className="text-xs font-black tracking-widest uppercase text-on-surface-variant ml-1">Kitchen Name</label>
               <input
                 className="w-full bg-surface-container-lowest border-outline-variant/20 border-2 rounded-2xl p-4 text-lg focus:ring-primary focus:border-primary transition-all outline-none"
                 placeholder="e.g. Maria's Homemade Delights"
@@ -101,18 +92,14 @@ const OnBoarding = () => {
               />
             </div>
             <div className="space-y-2">
-              <label className="text-xs font-black tracking-widest uppercase text-on-surface-variant ml-1">
-                Location
-              </label>
+              <label className="text-xs font-black tracking-widest uppercase text-on-surface-variant ml-1">Location</label>
               <div className="relative">
                 <input
                   className="w-full bg-surface-container-lowest border-outline-variant/20 border-2 rounded-2xl p-4 pl-12 text-lg focus:ring-primary focus:border-primary transition-all outline-none"
                   placeholder="Your kitchen's address"
                   type="text"
                 />
-                <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">
-                  location_on
-                </span>
+                <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">location_on</span>
               </div>
             </div>
           </div>

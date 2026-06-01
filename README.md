@@ -42,12 +42,14 @@ The platform is designed as a scalable food-tech system where users can find the
 🛠️ Tech Stack
 
 Frontend
+
 - React
 - Vite
 - JavaScript
 - CSS / PostCSS
 
-Backend *(planned / integrated separately)*
+Backend _(planned / integrated separately)_
+
 - Strapi CMS
 - PostgreSQL
 - REST API
@@ -96,3 +98,4 @@ npm run dev
 Vite will usually run on:
 
 http://localhost:5173
+```

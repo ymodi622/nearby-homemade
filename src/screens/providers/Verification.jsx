@@ -66,6 +66,6 @@ const Verification = () => {
       </div>
     </StepWizard>
   );
-}
+};
 
 export default memo(Verification);

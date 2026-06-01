@@ -1,16 +1,16 @@
-import constants from './constants';
+import constants from "./constants";
 
 /**
  * Provider sidebar navigation items.
  * Shared across all provider dashboard screens.
  */
 export const PROVIDER_NAV_ITEMS = [
-  { id: 'overview',      icon: 'dashboard',        label: 'Overview' },
-  { id: 'menu',          icon: 'restaurant_menu',  label: 'Menu Management' },
-  { id: 'subscriptions', icon: 'card_membership',  label: 'Subscriptions' },
-  { id: 'orders',        icon: 'receipt_long',     label: 'Orders' },
-  { id: 'reviews',       icon: 'star',             label: 'Reviews' },
-  { id: 'availability',  icon: 'toggle_on',        label: 'Availability' },
+  { id: "overview", icon: "dashboard", label: "Overview" },
+  { id: "menu", icon: "restaurant_menu", label: "Menu Management" },
+  { id: "subscriptions", icon: "card_membership", label: "Subscriptions" },
+  { id: "orders", icon: "receipt_long", label: "Orders" },
+  { id: "reviews", icon: "star", label: "Reviews" },
+  { id: "availability", icon: "toggle_on", label: "Availability" },
 ];
 
 /**
@@ -21,7 +21,7 @@ export const PROVIDER_NAV_ITEMS = [
  * @param {string} id - the tab id that was clicked
  */
 export function handleProviderTabChange(navigate, id) {
-  if (id === 'overview') navigate(constants.route.providerOverview);
-  else if (id === 'menu') navigate(constants.route.menuManagement);
-  else if (id === 'subscriptions') navigate(constants.route.subscriptions);
+  if (id === "overview") navigate(constants.route.providerOverview);
+  else if (id === "menu") navigate(constants.route.menuManagement);
+  else if (id === "subscriptions") navigate(constants.route.subscriptions);
 }

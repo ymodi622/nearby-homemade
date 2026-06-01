@@ -55,7 +55,7 @@ AI agents must follow existing project structure and avoid unnecessary changes.
 
 ## Project Overview
 
-Nearby-Homemade is a  web platform for discovering and subscribing to nearby homemade tiffin services.
+Nearby-Homemade is a web platform for discovering and subscribing to nearby homemade tiffin services.
 
 Main use cases include:
 
@@ -79,6 +79,7 @@ Main use cases include:
 - CSS / PostCSS
 
 Backend (planned / integrated separately):
+
 - Strapi CMS
 - PostgreSQL
 - REST API
@@ -128,27 +129,33 @@ Rules:
 ## Coding Rules
 
 ### Naming
+
 - Components -> PascalCase
 - Variables / functions -> camelCase
 
 ### Components
+
 - Use functional components only
 - Use hooks where needed
 
 ### File Placement
+
 - Screens -> `src/screens`
 - Reusable components -> `src/components`
 - Helpers / utility functions -> `src/helpers`
 - Styles -> `src/styles`
 
 ### Routing
+
 - Add/update routes in `src/Router.js`
 
 ### State
+
 - Global shared state -> `Context.js`
 - Local component state -> `useState`
 
 ### Styling
+
 - Follow existing styling pattern already used in the project
 - Keep UI simple and consistent
 
@@ -175,12 +182,14 @@ Rules:
 ## Actionable Do / Don’t
 
 ### DO:
+
 - Reuse existing components and helpers
 - Follow nearby file patterns
 - Keep code readable and simple
 - Keep changes small and task-specific
 
 ### DON’T:
+
 - Create duplicate logic
 - Add fancy abstractions too early
 - Change routing or global state unnecessarily

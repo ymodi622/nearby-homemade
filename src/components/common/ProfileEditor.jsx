@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 /**
  * Common Profile Editor Component
  * Used by both Users and Providers
- * 
+ *
  * @param {Object} props
  * @param {Object} props.formData - Initial form state { username, email, phone, location }
  * @param {function} props.onSave - Callback when save button is clicked
@@ -13,21 +13,21 @@ import { useNavigate } from 'react-router-dom';
  */
 const ProfileEditor = ({
   initialData = {
-    username: '',
-    email: '',
-    phone: '',
-    location: ''
+    username: "",
+    email: "",
+    phone: "",
+    location: "",
   },
   onSave = () => {},
   isUser = false,
-  title = "Profile Settings"
+  title = "Profile Settings",
 }) => {
   const [formData, setFormData] = useState(initialData);
   const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = (e) => {
@@ -43,9 +43,9 @@ const ProfileEditor = ({
             <h2 className="text-3xl font-black text-on-surface tracking-tight">{title}</h2>
             <p className="text-on-surface-variant mt-1 font-medium">Manage your personal information and security.</p>
           </div>
-          <button 
+          <button
             type="button"
-            onClick={() => navigate('/change-password')} // Assuming this route exists or will be created
+            onClick={() => navigate("/change-password")} // Assuming this route exists or will be created
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl border-2 border-primary text-primary font-bold text-sm hover:bg-primary/5 active:scale-95 transition-all"
           >
             <span className="material-symbols-outlined text-lg">lock_reset</span>
@@ -59,8 +59,10 @@ const ProfileEditor = ({
             <div className="space-y-2">
               <label className="text-xs font-black uppercase tracking-widest text-on-surface-variant ml-1">Username</label>
               <div className="relative group">
-                <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">person</span>
-                <input 
+                <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">
+                  person
+                </span>
+                <input
                   type="text"
                   name="username"
                   value={formData.username}
@@ -75,8 +77,10 @@ const ProfileEditor = ({
             <div className="space-y-2">
               <label className="text-xs font-black uppercase tracking-widest text-on-surface-variant ml-1">Email Address</label>
               <div className="relative group">
-                <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">mail</span>
-                <input 
+                <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">
+                  mail
+                </span>
+                <input
                   type="email"
                   name="email"
                   value={formData.email}
@@ -91,8 +95,10 @@ const ProfileEditor = ({
             <div className="space-y-2">
               <label className="text-xs font-black uppercase tracking-widest text-on-surface-variant ml-1">Phone Number</label>
               <div className="relative group">
-                <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">call</span>
-                <input 
+                <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">
+                  call
+                </span>
+                <input
                   type="tel"
                   name="phone"
                   value={formData.phone}
@@ -107,8 +113,10 @@ const ProfileEditor = ({
             <div className="space-y-2">
               <label className="text-xs font-black uppercase tracking-widest text-on-surface-variant ml-1">Location / Address</label>
               <div className="relative group">
-                <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">location_on</span>
-                <input 
+                <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">
+                  location_on
+                </span>
+                <input
                   type="text"
                   name="location"
                   value={formData.location}
@@ -121,13 +129,10 @@ const ProfileEditor = ({
           </div>
 
           <div className="pt-6 border-t border-outline-variant/10 flex justify-end gap-4">
-            <button 
-              type="button"
-              className="px-8 py-4 rounded-2xl font-bold text-on-surface hover:bg-surface-container transition-colors"
-            >
+            <button type="button" className="px-8 py-4 rounded-2xl font-bold text-on-surface hover:bg-surface-container transition-colors">
               Discard Changes
             </button>
-            <button 
+            <button
               type="submit"
               className="bg-primary text-white px-10 py-4 rounded-2xl font-bold shadow-lg shadow-primary/20 hover:shadow-primary/40 active:scale-95 transition-all text-sm uppercase tracking-widest"
             >

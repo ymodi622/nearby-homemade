@@ -1,15 +1,14 @@
-import { memo } from 'react';
+import { memo } from "react";
 
 const FeaturesBento = () => {
   return (
     <section className="py-24 px-6 sm:px-12 lg:px-24 max-w-7xl mx-auto">
       <div className="grid grid-cols-1 md:grid-cols-12 auto-rows-auto gap-6 md:gap-8">
-        
         {/* Large Feature - Trust */}
         <div className="md:col-span-8 bg-surface-container rounded-[2.5rem] p-10 md:p-14 flex flex-col justify-end relative overflow-hidden group min-h-[400px]">
           {/* Subtle noise texture */}
           <div className="absolute inset-0 opacity-[0.04] bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] pointer-events-none"></div>
-          
+
           <div className="absolute top-0 right-0 p-8 transform group-hover:scale-110 transition-transform duration-700 ease-out">
             <span className="material-symbols-outlined text-[8rem] text-primary/10" style={{ fontVariationSettings: "'FILL' 1" }}>
               health_and_safety
@@ -30,9 +29,7 @@ const FeaturesBento = () => {
           </div>
           <div className="mt-12">
             <h3 className="text-2xl font-bold mb-3 font-headline text-on-secondary-container">Hyper-Personalized</h3>
-            <p className="text-on-surface-variant leading-relaxed font-body">
-              Algorithms that learn your palate better than you do.
-            </p>
+            <p className="text-on-surface-variant leading-relaxed font-body">Algorithms that learn your palate better than you do.</p>
           </div>
         </div>
 
@@ -57,7 +54,7 @@ const FeaturesBento = () => {
         {/* Wide Feature - Sustainability */}
         <div className="md:col-span-7 bg-on-surface rounded-[2.5rem] p-10 md:p-14 flex flex-col sm:flex-row items-center justify-between group relative overflow-hidden min-h-[300px] md:min-h-0">
           <div className="absolute inset-0 bg-gradient-to-br from-on-surface to-inverse-surface z-0"></div>
-          
+
           <div className="relative z-10 sm:max-w-[60%]">
             <h3 className="text-3xl font-bold text-surface mb-4 font-headline leading-tight">Sustainable &amp; Honest</h3>
             <p className="text-surface-variant/80 font-body text-lg leading-relaxed">
@@ -70,7 +67,6 @@ const FeaturesBento = () => {
             </div>
           </div>
         </div>
-
       </div>
     </section>
   );
