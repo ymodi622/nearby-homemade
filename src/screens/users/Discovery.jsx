@@ -150,40 +150,50 @@ const Discovery = () => {
         }
       />
 
-      <main className="max-w-[1400px] w-full mx-auto px-6 md:px-10 pt-12 pb-24 relative z-10 flex-grow">
-        {/* Optimized Search Bar */}
-        <section className="mb-16 max-w-3xl mx-auto text-center animate-[fade-in_0.5s_ease-out_forwards]">
-          <h1 className="text-5xl md:text-6xl font-black tracking-tight mb-8 text-on-surface font-headline leading-tight">
-            Find the perfect <span className="italic font-serif text-primary">homemade</span> meal
-          </h1>
+      <main className="max-w-screen-2xl mx-auto px-6 md:px-8 pt-10 pb-24">
 
-          <div className="bg-white/80 backdrop-blur-xl p-2 rounded-[2rem] shadow-[0_20px_40px_rgba(142,78,20,0.05)] flex items-center border border-white hover:shadow-[0_20px_50px_rgba(142,78,20,0.08)] transition-all">
-            <div className="flex-grow flex items-center px-6 gap-4">
-              <span className="material-symbols-outlined text-primary text-xl">search</span>
+        <section className="mb-14 max-w-3xl mx-auto text-center">
+          <h1 className="text-4xl font-extrabold tracking-tight mb-8 text-on-surface">
+            Find the perfect homemade meal
+          </h1>
+          <div className="bg-surface-container-lowest rounded-[2rem] shadow-xl shadow-surface-container-high/40 flex items-center gap-3 border border-outline-variant/10 p-2">
+            <div className="flex-grow flex items-center px-4 gap-3">
+              <span className="material-symbols-outlined text-on-surface-variant text-xl shrink-0">search</span>
               <input
-                className="w-full bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-on-surface-variant/50 py-5 font-bold text-lg font-headline outline-none"
-                placeholder="Search for providers, cuisines or dishes..."
+                className="w-full bg-transparent border-none outline-none focus:ring-0 text-on-surface placeholder:text-on-surface-variant/40 py-4 font-semibold text-base"
+                placeholder="Search providers, cuisines or dishes…"
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
               />
+              {search && (
+                <button
+                  onClick={() => setSearch('')}
+                  className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all"
+                >
+                  <span className="material-symbols-outlined text-sm">close</span>
+                </button>
+              )}
             </div>
-            <button className="bg-primary text-white px-10 py-5 rounded-[1.5rem] font-black uppercase tracking-widest text-sm hover:bg-primary/90 active:scale-95 transition-all shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 group flex items-center gap-2">
-              Explore
-              <span className="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            <button className="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-2xl font-black text-sm active:scale-95 transition-all shadow-lg shadow-primary/20 flex items-center gap-2 shrink-0">
+              <span className="material-symbols-outlined text-lg">search</span>
+              Search
             </button>
           </div>
 
-          {/* Related/Trending words */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
-            <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest mr-2 flex items-center gap-1">
-              <span className="material-symbols-outlined text-[14px]">trending_up</span> Trending
-            </span>
+          {/* Trending chips */}
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-5">
+            <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-wider mr-1">Trending:</span>
             {RELATED_WORDS.map((word) => (
               <button
                 key={word}
                 onClick={() => setSearch(word)}
-                className="px-4 py-2 rounded-full text-xs font-bold bg-white/60 backdrop-blur-md hover:bg-primary hover:text-white transition-all border border-outline-variant/20 shadow-sm text-on-surface-variant hover:border-primary"
+                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all border ${
+                  search === word
+                    ? 'bg-primary text-white border-primary shadow-sm'
+                    : 'bg-surface-container border-outline-variant/10 text-on-surface-variant hover:border-primary/30 hover:text-primary'
+                }`}
               >
                 {word}
               </button>
@@ -195,8 +205,10 @@ const Discovery = () => {
         <section className="mb-20 animate-[slide-up_0.6s_ease-out_forwards]">
           <div className="flex justify-between items-end mb-10 pb-4 border-b border-outline-variant/20">
             <div>
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary block mb-2">Editor's Pick</span>
-              <h2 className="text-4xl font-extrabold tracking-tight text-on-surface font-headline">Curated for you</h2>
+              <h2 className="text-2xl font-black tracking-tight text-on-surface">Curated for you</h2>
+              <p className="text-on-surface-variant text-sm font-medium mt-1">
+                Based on your health profile and preferences.
+              </p>
             </div>
             <button className="text-[10px] font-black uppercase tracking-widest text-primary hover:text-secondary flex items-center gap-1 transition-colors hover:underline bg-primary/5 px-4 py-2 rounded-full">
               View Collection
@@ -222,13 +234,12 @@ const Discovery = () => {
 
         {/* Asymmetrical Bento Feed (Combination of Nearby and Top Rated) */}
         <section className="mb-20">
-          <div className="flex justify-between items-end mb-10 pb-4 border-b border-outline-variant/20">
-            <div>
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-secondary block mb-2">Local Gems</span>
-              <h2 className="text-4xl font-extrabold tracking-tight text-on-surface font-headline">The Neighborhood Feed</h2>
-            </div>
-            <button className="w-12 h-12 rounded-full bg-white border border-outline-variant/20 flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors shadow-sm">
-              <span className="material-symbols-outlined">tune</span>
+          <div className="flex justify-between items-center mb-8">
+            <h2 className="text-2xl font-black tracking-tight text-on-surface">Nearby Tiffins</h2>
+            <div className="h-px flex-grow mx-8 bg-outline-variant/10 hidden md:block" />
+            <button className="text-on-surface-variant hover:text-primary flex items-center gap-1.5 transition-colors">
+              <span className="material-symbols-outlined text-lg">filter_list</span>
+              <span className="text-xs font-bold">Sort & Filter</span>
             </button>
           </div>
 

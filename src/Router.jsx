@@ -17,12 +17,12 @@ const Dashboard = lazy(() => import("./screens/users/Dashboard"));
 const ProviderOverview = lazy(() => import("./screens/providers/Overview"));
 const ProviderOnboarding = lazy(() => import("./screens/providers/OnBoarding"));
 const BusinessDetails = lazy(() => import("./screens/providers/BusinessDetails"));
-// const MenuAndPlans = lazy(() => import("./screens/providers/MenuAndPlans"));
 const Verification = lazy(() => import("./screens/providers/Verification"));
 const ProviderProfile = lazy(() => import("./screens/providers/Profile"));
 const CreatePlan = lazy(() => import("./screens/providers/CreatePlan"));
 const MenuManagement = lazy(() => import("./screens/providers/MenuManagement"));
-const Subscriptions = lazy(() => import("./screens/providers/Subscriptions"));
+const UserOnboarding = lazy(() => import("./screens/users/Onboarding"));
+const PlanDescription = lazy(() => import("./screens/users/PlanDescription"));
 const Settings = lazy(() => import("./screens/others/settings/Settings"));
 const Notifications = lazy(() => import("./screens/others/notification/Notifications"));
 const Reports = lazy(() => import("./screens/others/reports/Reports"));
@@ -41,9 +41,11 @@ const Router = () => {
       <Route path={constants.route.landing} element={<SuspenseWrapper component={<Landing />} />} />
       <Route path={constants.route.login} element={<SuspenseWrapper component={<Login />} />} />
       <Route path={constants.route.registration} element={<SuspenseWrapper component={<Registration />} />} />
+      <Route path={constants.route.userOnboarding} element={<SuspenseWrapper component={<UserOnboarding />} />} />
       <Route path={constants.route.discovery} element={<SuspenseWrapper component={<Discovery />} />} />
       <Route path={constants.route.checkout} element={<SuspenseWrapper component={<Checkout />} />} />
       <Route path={constants.route.providerDetails} element={<SuspenseWrapper component={<ProviderDetails />} />} />
+      <Route path={constants.route.planDescription} element={<SuspenseWrapper component={<PlanDescription />} />} />
       <Route path={constants.route.review} element={<SuspenseWrapper component={<Review />} />} />
       <Route path={constants.route.dashboard} element={<SuspenseWrapper component={<Dashboard />} />} />
       <Route path={constants.route.providerOverview} element={<SuspenseWrapper component={<ProviderOverview />} />} />
@@ -56,7 +58,6 @@ const Router = () => {
       <Route path={constants.route.providerProfile} element={<SuspenseWrapper component={<ProviderProfile />} />} />
       <Route path={constants.route.createPlan} element={<SuspenseWrapper component={<CreatePlan />} />} />
       <Route path={constants.route.menuManagement} element={<SuspenseWrapper component={<MenuManagement />} />} />
-      <Route path={constants.route.subscriptions} element={<SuspenseWrapper component={<Subscriptions />} />} />
     </Routes>
   );
 };
