@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from "react";
+
 import { QueryClient, useMutation, useQuery } from "@tanstack/react-query";
 
 import envs from "./envs";
@@ -162,10 +164,65 @@ export const queryKeys = {
   kitchen: (id) => ["kitchens", id],
   plan: (id) => ["plans", id],
   subscriptions: ["subscriptions", "me"],
+  subscriptionCalendar: (id) => ["subscriptions", id, "calendar"],
+  userWallet: ["subscriptions", "wallet"],
+  userOrders: ["orders", "me"],
+  providerOverview: ["provider", "overview"],
+  providerSubscriptions: (status) => ["provider", "subscriptions", status || "all"],
   providerPrepSheet: (date, slot) => ["provider", "prep-sheet", date, slot],
   providerOrders: (filters) => ["provider", "orders", filters || {}],
   providerReviews: (filters) => ["provider", "reviews", filters || {}],
 };
+
+/**
+ * Subscribes to a backend Server-Sent Events (SSE) endpoint with HttpOnly cookie auth.
+ */
+export function useOrderEventStream(path, { enabled = true, onEvent } = {}) {
+  const [connected, setConnected] = useState(false);
+  const onEventRef = useRef(onEvent);
+
+  useEffect(() => {
+    onEventRef.current = onEvent;
+  }, [onEvent]);
+
+  useEffect(() => {
+    if (!enabled || typeof EventSource === "undefined") {
+      setConnected(false);
+      return undefined;
+    }
+
+    const baseUrl = envs.API_URL.replace(/\/+$/, "");
+    const url = path.startsWith("http") ? path : `${baseUrl}${path.startsWith("/") ? "" : "/"}${path}`;
+    const source = new EventSource(url, { withCredentials: true });
+
+    const handleOpen = () => setConnected(true);
+    const handleError = () => setConnected(false);
+    const handleEvent = (event) => {
+      try {
+        const parsed = event.data ? JSON.parse(event.data) : null;
+        onEventRef.current?.(parsed, event.type);
+      } catch {
+        onEventRef.current?.(null, event.type);
+      }
+    };
+
+    source.addEventListener("open", handleOpen);
+    source.addEventListener("error", handleError);
+    source.addEventListener("order.status_updated", handleEvent);
+    source.addEventListener("batch.generated", handleEvent);
+
+    return () => {
+      source.removeEventListener("open", handleOpen);
+      source.removeEventListener("error", handleError);
+      source.removeEventListener("order.status_updated", handleEvent);
+      source.removeEventListener("batch.generated", handleEvent);
+      source.close();
+      setConnected(false);
+    };
+  }, [path, enabled]);
+
+  return { connected };
+}
 
 /**
  * Convenience TanStack Query wrapper for GET endpoints.
