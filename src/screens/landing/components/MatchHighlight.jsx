@@ -1,5 +1,7 @@
 import { memo } from "react";
 
+import MEDIA from "../../../helpers/media";
+
 const MatchHighlight = () => {
   return (
     <section className="py-24 px-6 sm:px-12 lg:px-24 bg-surface-container-lowest relative">
@@ -62,7 +64,7 @@ const MatchHighlight = () => {
                 <img
                   className="w-40 h-40 rounded-3xl object-cover shadow-xl transform group-hover:scale-105 transition-transform duration-700 ease-out"
                   alt="High-end food photography of a tiffin meal"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxW24DzpvkMSBVJDVK-dnj3g_ReTT-tIS77SwjeR1XyeWbcUiOKaWXkUpBw_HmNg_PPd4Kw-Zpc5E4JRBC3NwMxq0NahHForFxvpE88GlPDyfA6ZGhTXkKQf84nVigsetB3vGtxvnB6Jtac9BfTFzZnNzfWxc1mbT-9nZCFSy15vQb9Niju4AlShJ46Ex8UiqtO3uLldurTio9_F2GBkDu3Xiv_h9bPqT5fD0PTOTKunnRoD6-6AxiKjmLfUXSpNToXXSRVW6g_nQ-"
+                  src={MEDIA.MATCH_THALI}
                 />
                 <div className="flex-1 space-y-4 w-full">
                   <div className="h-5 w-3/4 bg-surface-container-high rounded-full overflow-hidden relative">

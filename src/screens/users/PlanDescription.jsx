@@ -4,12 +4,13 @@ import Header from '../../components/layout/Header';
 import Footer from '../../components/layout/Footer';
 import { injectAssets } from '../../helpers/injectAssets';
 import constants from '../../helpers/constants';
+import MEDIA from '../../helpers/media';
 
 // Fallback mock data (matches CreatePlan fields)
 const FALLBACK_PLAN = {
   id: 'monthly',
   name: 'Monthly Subscription',
-  img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC4WsPlUUvZvgqXLoGHLLgt8pbrjMeCsUzL8pdkEd5prJi0-n_O4D8CI-urO6YMdXN7AMot2nC1-BeaHLrF9k24Qv_NOoxmxmknhLxv0B20plXmr4OEJ3KZlR4gKCrix427iPsg0J2NIfXvgrOQxp6qvmUzgaMTvXyu6MJ2ipFJtjXlsn5BAi7SrVjKv4hg4-RGWMPN1Ezwn4AG7OHXd4nnSbZYE2hW4E5xysIf7D3M-o02woERFk4MSIktr4G5a-JKEo-BqD1PfEsz',
+  img: MEDIA.THALI_NORTH,
   desc: '22 Meals (Lunch or Dinner). Free delivery and one complimentary weekend special treat.',
   price: '₹3,499',
   unit: 'monthly billing',
@@ -90,7 +91,7 @@ const PlanDescription = () => {
                 <img
                   className="w-full h-full object-cover"
                   alt="User avatar"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCADYCbz3js_MNrTmWfgWvsOUPMu5dav0oVNgZ6bfQYjnCQvh2HFoNogKR5fyX0CnwT4damfqIL39oMJpgNmZ8yiUh9D5Xebg7R62XCJkYbpsLzUcTWvb0ZJYc9d403_qX-dAw90Ryc5FPCCJl9LWhhBWO7kiiEk4MkW75j8WY0kbiSLj_BrZXp8uV70wkiE9RXzpwsBJQTziGs7igjoEk0IpH0OnV500ECgyxHAPHBLDEy50w273behgnLi5A5BEC5pXtTCPs5S_hi"
+                  src={MEDIA.AVATAR_USER}
                 />
               </div>
             </div>

@@ -6,103 +6,104 @@ import { SmallCard, MediumCard, LargeCard } from "../../components/common/Tiffin
 import Footer from "../../components/layout/Footer";
 import Header from "../../components/layout/Header";
 import constants from "../../helpers/constants";
+import MEDIA from "../../helpers/media";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
-const RELATED_WORDS = ["Thali", "Healthy", "Home Kitchen", "Vegan", "North Indian", "Keto"];
+const RELATED_WORDS = ["Pure Veg", "Jain", "Satvik", "North Indian", "Gujarati", "High-Protein"];
 
 const RECOMMENDED = [
   {
     id: 1,
     match: "98%",
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAphMePtyFPDSz-GiwgYtug0pmPl-HrSArRxzn992YzIMJYL4FhjNX0crMnlvYu6bmCgOolMDKb5gptUbyUpChUqN0Rkb43f1d20OH_3vvkJc0vLt0A1FGgSh9x1FQ68Bcvr9VrPP8jQQfnM5Rnav_y3yoPLp6DwE4tS112qHv9_3PrAMc9qAWfgJYZHlbIsjMhYAdJrGc7KapNJDLxu91PrOR8D9TibIT9SwlgMIYuEAkohu5Z9ngtHi8Aj75LJjN4SZ5fJguItHt4",
+    img: MEDIA.THALI_NORTH,
     name: "Mom's Heritage Kitchen",
     rating: "4.9",
     desc: "Authentic North Indian tiffins focusing on low-sodium and cold-pressed oils. Perfect for daily wellness.",
     tags: [
-      { label: "VEGAN OPTIONS", color: "text-secondary bg-secondary/10 border border-secondary/20" },
-      { label: "ZERO SUGAR", color: "text-primary bg-primary/10 border border-primary/20" },
+      { label: "PURE VEG", color: "text-secondary bg-secondary/10 border border-secondary/20" },
+      { label: "LOW OIL", color: "text-primary bg-primary/10 border border-primary/20" },
     ],
-    price: "$12.50",
+    price: "₹120",
   },
   {
     id: 2,
     match: "95%",
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDWRoXFOedbmDxKy0yKvzcrQIIrk-NcisLrlntEZhpoJf3xMDicG15yHtqc1KhjSLddVo3CX8qQo0pFc2YIowfKN2NgOObN_MPNXuLRwF8eI--vz298CmvsN_7H9mlpfEas6yityDbcvDcYylw0pFOCdqPQHlmJ5Z0XM6kaBSI48HV7nH-np_IyHfxEGLHK6uuLAoeNMCl-u09_ua1oyundh6enfE3TvySmrSv9ht57y-Lnjlm293OAXfOYLp14-wZp3qsoXVB6VBpi",
-    name: "The Green Bowl Project",
+    img: MEDIA.THALI_PROTEIN,
+    name: "Sattvik Protein Kitchen",
     rating: "4.7",
-    desc: "High-protein, macro-balanced tiffins designed by nutritionists. Ideal for your fitness goals.",
+    desc: "High-protein, balanced home-cooked tiffins with paneer, sprouts, and multigrain rotis for working professionals.",
     tags: [
       { label: "HIGH PROTEIN", color: "text-secondary bg-secondary/10 border border-secondary/20" },
-      { label: "KETO FRIENDLY", color: "text-primary bg-primary/10 border border-primary/20" },
+      { label: "DIABETIC FRIENDLY", color: "text-primary bg-primary/10 border border-primary/20" },
     ],
-    price: "$14.00",
+    price: "₹160",
   },
 ];
 
 const NEARBY = [
   {
     id: 1,
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCJUOs2Qn7-5uJMmgJl_eNox0XXzGsBovCqUERWX4Y6_6UHeYxRJTqxPrFPyqQE-V5bmUgLPeF4YbTFMjJl5--1hXwZprzbPMDtJa300oRa37YjaAfrG4_TM-CIFAONapVpCwDI_0xHZJslkf6FTfvrAOI1KfbLtd4yjrG3mbk0mWXL7r5fiWSYOsOTks2K-EQH15BRUay-rqwAzK-A9gg6VxKbS-7Hy76u7iPJj1DFaHrjMy3bKxEAaoYSCOimSFIYy7kNIE83_CHF",
+    img: MEDIA.THALI_GUJARATI,
     dist: "2.4 km",
-    badge: { label: "Verified", color: "bg-secondary text-white" },
+    badge: { label: "FSSAI Verified", color: "bg-secondary text-white" },
     name: "Annapurna Meals",
     rating: "4.8",
-    cuisine: "Homestyle Gujarati • $",
+    cuisine: "Homestyle Gujarati • ₹₹",
     type: "Home Kitchen",
-    price: "$10.00",
+    price: "₹110",
   },
   {
     id: 2,
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDlvmlIackYl9jmY3DESzXdw6xXLRjdTSodHR5rBXfYs6GAf7x_zpBdKM4fDFCqJyWjjpjylfdEfx_EcGEnyEn_PzdN0MMfzTAx7GkFz_hU0__QLbMAHEHG_qwFdcnY3NgWhExmzwGjmIhiKhQtf9jNvIzFnTKgZdjsZUZCszzd8u_M-2x3mnwghFeclk0GRWqTpv6E36pTYxne92WR-U2Q_TQDoD7nuY6LWtX9T8A9Ho7JO0YsYjVxbrb_HL8S_uEEI4kSz9bRojcG",
+    img: MEDIA.THALI_JAIN,
     dist: "0.8 km",
     badge: { label: "New", color: "bg-primary-container text-primary border border-primary/20" },
-    name: "Royal Biryani Hub",
-    rating: "4.5",
-    cuisine: "Hyderabadi • $$",
-    type: "Commercial",
-    price: "$15.00",
+    name: "Shreeji Satvik Rasoi",
+    rating: "4.7",
+    cuisine: "Jain & Satvik • ₹₹",
+    type: "Home Kitchen",
+    price: "₹130",
   },
   {
     id: 3,
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCT07D80P_eNz_eDD6Ijy9UgTumImWBcrYfhpFr4J0JNIPpdFxoMWRyvfbBmGUvaxMWpn7iwPL3u8F6KlEDMSpME2YKxyqWVL6roZJkCc_T3NLufQEsuSBmJR35lul6AR5hFJRoNk6Z_WA5fxt8wy7C8AxPSh-DKioylTR55H_QNRt8Tbad9jQGcsg-PYacOAbq-knn2u0bJ8_o3EdyegM7QIJERV3Kq9KMGV8QW1D8euQxNd0t-qoBP89ASjEZBR98f08cyUUbrhap",
+    img: MEDIA.THALI_SOUTH,
     dist: "3.1 km",
-    badge: { label: "Verified", color: "bg-secondary text-white" },
+    badge: { label: "FSSAI Verified", color: "bg-secondary text-white" },
     name: "South Coast Tiffin",
     rating: "4.9",
-    cuisine: "South Indian • $",
+    cuisine: "South Indian • ₹",
     type: "Home Kitchen",
-    price: "$9.00",
+    price: "₹95",
   },
   {
     id: 4,
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuADJZnh-OBzg5lcYaxoNvHgJpCOm-cd0ejiUxOVr7be0OYUEIwda4fJ-s-v_9MBr3LVMOFRF1Oo8mtZj0KcBpihkCBf8kCL6JL0XUT-j1c7tCqc_-hHRWTDjypE5k9Qmt4dFMN27R1iH8UP7QsoHiDI2iNIZ2QnKkFY8T1MFOsP_5fmIbc3hPb93Zted9VEsBCBTl8Kd4ElD2HuoEYZy8c7GzE-Qr9aWX-0GmQbEX6dM1Cb6tLmdAW2Ps4N0TvLWzwLh-4uDy0iU2_P",
+    img: MEDIA.THALI_NORTH,
     dist: "1.5 km",
-    badge: null,
-    name: "Punjab Express",
-    rating: "4.2",
-    cuisine: "North Indian • $$",
-    type: "Commercial",
-    price: "$18.00",
+    badge: { label: "3-Day Trial", color: "bg-primary text-white" },
+    name: "Deshmukh Ghar-ka-Khana",
+    rating: "4.6",
+    cuisine: "Maharashtrian • ₹₹",
+    type: "Home Kitchen",
+    price: "₹125",
   },
 ];
 
 const TOP_RATED = [
   {
     id: 1,
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCrhsaVwxaOq9RpDXz6JVwxv3Dxdx-W6m6dM8FVWcd80j0Ux2TVnX82WFOr2ug7wvURiKGI-x0o2q9liHvExHl3G0kLpT_h7e4jVAeTFP0AqvzVp5HCymZqP7K7Zgw-Kk909kiV7kwmI6LIIFTVk_k8WIEDcWW7bbAi4mO9SLygHHqSBAQvBRYhYUqhaC8x5J1ynuYwzjcNbw9llJ3jwb8cKS45V6RANfoL1TUmRUzN7yxUBDXM89y_26k4SiY0xV8BihfZza3jCqF0",
-    name: "Chef Mira's Table",
+    img: MEDIA.THALI_GUJARATI,
+    name: "Meera Aunty's Rasoi",
     rating: "5.0",
     reviews: "420+",
-    quote: '"Best keto-friendly tiffins in the city!"',
+    quote: '"Soft phulkas and zero-oil dal tadka—feels just like home!"',
   },
   {
     id: 2,
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBV3O9rXMMy_jJtu7N7Yua5Ncgme5Y3cq5UYJdRawDs0eWMTWKtFgHwKW_417LIHoeze8nwRRFTmVLI5_iHwhuFQGskmZd-CoCRKD9OQ6qv8njIZyZjU7LoM_UfNxQfzyhxRPiN-jaKXzBLADt0TJSaE_ygMt4KHyRslcgBeR942B6xOVuJkfVm6nYJkYXJW0k_NCWgVWCx0mFThYB-lzc6X6Row68A8ISU98Ml2ZIpLZNKb84exlgsAg9IzwmJLIiJGliZ0jL6GtUV",
-    name: "Organic Oasis",
+    img: MEDIA.THALI_SOUTH,
+    name: "Lakshmi Home Tiffins",
     rating: "4.9",
     reviews: "1.2k",
-    quote: '"The freshest farm-to-tiffin experience."',
+    quote: '"Always on time before 1 PM with authentic homemade sambar."',
   },
 ];
 
@@ -142,7 +143,7 @@ const Discovery = () => {
                 <img
                   className="w-full h-full object-cover"
                   alt="User avatar"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCADYCbz3js_MNrTmWfgWvsOUPMu5dav0oVNgZ6bfQYjnCQvh2HFoNogKR5fyX0CnwT4damfqIL39oMJpgNmZ8yiUh9D5Xebg7R62XCJkYbpsLzUcTWvb0ZJYc9d403_qX-dAw90Ryc5FPCCJl9LWhhBWO7kiiEk4MkW75j8WY0kbiSLj_BrZXp8uV70wkiE9RXzpwsBJQTziGs7igjoEk0IpH0OnV500ECgyxHAPHBLDEy50w273behgnLi5A5BEC5pXtTCPs5S_hi"
+                  src={MEDIA.AVATAR_USER}
                 />
               </div>
             </div>

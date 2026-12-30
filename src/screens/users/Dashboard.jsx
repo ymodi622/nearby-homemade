@@ -2,6 +2,7 @@ import { memo, useState } from "react";
 
 import Footer from "../../components/layout/Footer";
 import Header from "../../components/layout/Header";
+import MEDIA from "../../helpers/media";
 
 const TABS = [
   { id: "meals", label: "My Meals", icon: "restaurant" },
@@ -16,25 +17,25 @@ const ORDERS = [
     status: "Arriving Today",
     time: "12:30 PM — 1:30 PM",
     type: "Monthly Subscription",
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCf-EPf8UsuNwdkQsCTXDpE9oFs0XC-x6n122LGV9MXrBGwQr6naEBnZ9pVMKwkZ_bDSDE3ZMO_FUoldDGcRcp3jLSB8lnppuuDh0vX2QxZaXchzc6pT8_ABmMnoW1IHcU0S06OTakRWQaKx42xmL_J1OH0K0lHT7NhlpJtyKgI2hiAFTtZ5kekL5zYqScMyzyDrojBCgdRLxhbXJWvnfazvf9xgLtbFRhVBGz9gStxSkDKHU8FZyzK0yLjbdifoIRJQL5UzBm5j9CP",
+    img: MEDIA.THALI_NORTH,
   },
   {
     id: "ORD-104",
-    provider: "Green Bowl Project",
+    provider: "Annapurna Home Kitchen",
     status: "Delivered",
     time: "Yesterday",
-    type: "Weekly Keto Plan",
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDWRoXFOedbmDxKy0yKvzcrQIIrk-NcisLrlntEZhpoJf3xMDicG15yHtqc1KhjSLddVo3CX8qQo0pFc2YIowfKN2NgOObN_MPNXuLRwF8eI--vz298CmvsN_7H9mlpfEas6yityDbcvDcYylw0pFOCdqPQHlmJ5Z0XM6kaBSI48HV7nH-np_IyHfxEGLHK6uuLAoeNMCl-u09_ua1oyundh6enfE3TvySmrSv9ht57y-Lnjlm293OAXfOYLp14-wZp3qsoXVB6VBpi",
+    type: "Weekly High-Protein Thali",
+    img: MEDIA.THALI_PROTEIN,
   },
 ];
 
 const DIETARY_PREFS = [
-  { id: "veg", label: "Vegetarian", active: true },
-  { id: "vegan", label: "Vegan", active: false },
-  { id: "keto", label: "Keto Friendly", active: true },
+  { id: "veg", label: "Pure Veg", active: true },
   { id: "jain", label: "Jain (No Onion/Garlic)", active: false },
-  { id: "gluten", label: "Gluten Free", active: false },
-  { id: "dairy", label: "Dairy Free", active: false },
+  { id: "satvik", label: "Satvik / Low Spice", active: true },
+  { id: "high-protein", label: "High Protein", active: false },
+  { id: "diabetic", label: "Diabetic Friendly", active: false },
+  { id: "eggetarian", label: "Eggetarian", active: false },
 ];
 
 const UserDashboard = () => {
@@ -193,7 +194,7 @@ const UserDashboard = () => {
               <div className="flex items-center gap-6 mb-10 pb-10 border-b border-outline-variant/10">
                 <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-lg relative group cursor-pointer">
                   <img
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCADYCbz3js_MNrTmWfgWvsOUPMu5dav0oVNgZ6bfQYjnCQvh2HFoNogKR5fyX0CnwT4damfqIL39oMJpgNmZ8yiUh9D5Xebg7R62XCJkYbpsLzUcTWvb0ZJYc9d403_qX-dAw90Ryc5FPCCJl9LWhhBWO7kiiEk4MkW75j8WY0kbiSLj_BrZXp8uV70wkiE9RXzpwsBJQTziGs7igjoEk0IpH0OnV500ECgyxHAPHBLDEy50w273behgnLi5A5BEC5pXtTCPs5S_hi"
+                    src={MEDIA.AVATAR_USER}
                     alt="Avatar"
                     className="w-full h-full object-cover"
                   />

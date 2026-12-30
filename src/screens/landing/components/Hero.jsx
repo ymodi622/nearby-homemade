@@ -1,6 +1,7 @@
 import { memo } from "react";
 import { useNavigate } from "react-router-dom";
 import constants from "../../../helpers/constants";
+import MEDIA from "../../../helpers/media";
 
 const Hero = () => {
   const navigate = useNavigate();
@@ -64,7 +65,7 @@ const Hero = () => {
             <img
               className="w-full h-full object-cover"
               alt="Artisanal healthy tiffin meal with elegant lighting"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGC12kiIP1q7YMurhqXqG1TEYSIrlFE4T07fjGBHiHCHMl2r8Q7WMWhmQKwL7TF4B4z3CcmtsmWOx500gmVSZKhGHt6U6wGu_UzC5oPJTIroiJcgKIy7lzByu5cuw2baPApKWrcwuB0a3BpmX6yD1lY92770vC21p7V76b6iAEqh_sNayt30DFwaMzo1dQH9xVjDnbd0m3g7QWWIEiQsu4gcmMm2rRawU6iLLHw_KfPXMD-4DTo0eVQ9ghFys2O2mkwPOKzWVFwnpG"
+              src={MEDIA.HERO_THALI}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
 

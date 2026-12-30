@@ -3,6 +3,7 @@ import { memo, useEffect, useState } from "react";
 import Footer from "../../components/layout/Footer";
 import Header from "../../components/layout/Header";
 import { injectAssets } from "../../helpers/injectAssets";
+import MEDIA from "../../helpers/media";
 
 const Review = () => {
   const [rating, setRating] = useState(4);
@@ -51,7 +52,7 @@ const Review = () => {
             <div className="flex flex-col md:flex-row gap-8 items-center border-b border-outline-variant/10 pb-12">
               <div className="w-24 h-24 rounded-3xl overflow-hidden shadow-xl shadow-primary/10 rotate-3">
                 <img
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo8HPyLVGBwjuow4uzxb4fG2gdkqO99wZ40DjnHh32SOz5xrR4OPZou-2R-ly3mKM79bIDA-9OulcEYeldkbCLG6Al6Azv_Umf9hG9BDHUMcntMZcGpEebv-ceTY_8MNoZo3mbAekbTq_OuxkbRM3OapKFSLRGZQWmUzxtGRzGdLpntRG_5KycQAx3DcK7NoootexkmVz_avXEDsa0qx5sPQl7v5tUgDfGZv0nce7OsnsRAYcKECLV4sQM_tnEQUQRwHNxRH5mdWNf"
+                  src={MEDIA.THALI_NORTH}
                   alt="Meal"
                   className="w-full h-full object-cover"
                 />

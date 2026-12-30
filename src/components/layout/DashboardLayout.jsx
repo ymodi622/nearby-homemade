@@ -1,6 +1,7 @@
 import { memo, useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import constants from "../../helpers/constants";
+import MEDIA from "../../helpers/media";
 
 const navItems = [
   { label: "Discovery", icon: "travel_explore", route: constants.route.discovery },
@@ -69,7 +70,7 @@ const DashboardLayout = ({ children }) => {
         <div className="p-6 mt-auto">
           <div className="bg-surface-container-high/50 p-4 rounded-3xl border border-surface-dim/30 flex items-center gap-3 cursor-pointer hover:bg-surface-container-high transition-colors">
             <img
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_nIHqzzrrExFN7sFYur2hPhn3Hu2i5lMEyqDmC3XLAP-IS-CS96umqMNjxweo1bZ8x0rmO5559OxuBmQObAUxPKtQtRGNHIHe7yWS-CcIyVN7OiVVFgglRy3sHRAD7oyakwWRIzf43wMFYxvDWyRtkQzzwTTnyC93gyqC3r1RPTwtyzks_MoKQNwJLXTd4fdj0Va2lc244iGO88_XXKG2I0mqzb50pGo7Wtfjaa1t9pn87Bwd4ivpLl_TIGF9b_7A-GleK_ZeijGO"
+              src={MEDIA.AVATAR_RAHUL}
               alt="Avatar"
               className="w-10 h-10 rounded-full object-cover border border-outline/20"
             />
@@ -90,7 +91,7 @@ const DashboardLayout = ({ children }) => {
           <div className="flex justify-between items-center max-w-7xl mx-auto">
             <span className="text-xl font-black tracking-tight text-on-surface font-headline">TiffinAI</span>
             <img
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_nIHqzzrrExFN7sFYur2hPhn3Hu2i5lMEyqDmC3XLAP-IS-CS96umqMNjxweo1bZ8x0rmO5559OxuBmQObAUxPKtQtRGNHIHe7yWS-CcIyVN7OiVVFgglRy3sHRAD7oyakwWRIzf43wMFYxvDWyRtkQzzwTTnyC93gyqC3r1RPTwtyzks_MoKQNwJLXTd4fdj0Va2lc244iGO88_XXKG2I0mqzb50pGo7Wtfjaa1t9pn87Bwd4ivpLl_TIGF9b_7A-GleK_ZeijGO"
+              src={MEDIA.AVATAR_RAHUL}
               alt="Avatar"
               className="w-8 h-8 rounded-full object-cover border border-outline/20 shadow-sm"
             />

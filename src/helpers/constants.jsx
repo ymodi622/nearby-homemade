@@ -1,13 +1,21 @@
 import envs from "./envs";
 
-const host = envs?.CMS_HOST;
+const apiUrl = envs?.API_URL;
 
 const constants = {
-  host,
+  host: apiUrl,
   url: {
-    register: `${host}/custom/register`,
-    login: `${host}/auth/local`,
-    userMe: `${host}/users/me`,
+    otpSend: `${apiUrl}/auth/otp/send`,
+    otpVerify: `${apiUrl}/auth/otp/verify`,
+    refresh: `${apiUrl}/auth/refresh`,
+    logout: `${apiUrl}/auth/logout`,
+    userMe: `${apiUrl}/auth/me`,
+    discoveryKitchens: `${apiUrl}/discovery/kitchens`,
+    checkoutQuote: `${apiUrl}/checkout/quote`,
+    checkoutInitiate: `${apiUrl}/checkout/initiate`,
+    subscriptionsMe: `${apiUrl}/subscriptions/me`,
+    providerPrepSheet: `${apiUrl}/provider/prep-sheet`,
+    reviews: `${apiUrl}/reviews`,
   },
   route: {
     root: "/",
@@ -16,9 +24,12 @@ const constants = {
     registration: "/sign-up",
     userOnboarding: "/user/onboarding",
     discovery: "/discovery",
+    kitchenDetails: "/kitchens/:id",
     planDescription: "/plan/:planId",
     checkout: "/checkout",
     dashboard: "/dashboard",
+    myOrders: "/dashboard",
+    userProfile: "/profile",
     providerDetails: "/provider-details",
     review: "/review",
     providerOverview: "/provider/overview",
@@ -32,8 +43,11 @@ const constants = {
     createPlan: "/provider/create-plan",
     menuManagement: "/provider/menu-management",
     subscriptions: "/provider/subscriptions",
+    providerOrders: "/provider/orders",
+    providerReviews: "/provider/reviews",
     changePassword: "/change-password",
   },
+  getKitchenRoute: (id) => (id ? `/kitchens/${id}` : "/provider-details"),
   components: {
     methods: [
       { value: "GET", label: "GET" },

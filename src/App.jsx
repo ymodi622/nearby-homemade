@@ -1,12 +1,11 @@
 import { useEffect } from "react";
 
-import CssBaseline from "@mui/material/CssBaseline";
-
-import { ConfigProvider } from "antd";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter } from "react-router-dom";
 
 import { Provider } from "./Context";
 import globalColors from "./helpers/colors";
+import { queryClient } from "./helpers/queries";
 import Router from "./Router";
 
 const App = () => {
@@ -17,47 +16,13 @@ const App = () => {
   }, []);
 
   return (
-    <BrowserRouter>
-      <ConfigProvider
-        theme={{
-          token: {
-            fontFamily: "Manrope",
-            colorPrimary: globalColors.primaryColor,
-            zIndexPopupBase: 9999,
-          },
-          components: {
-            Button: {
-              primaryColor: globalColors.primaryColor,
-              defaultBg: globalColors.whiteColor,
-              defaultHoverColor: globalColors.primaryColor,
-              defaultHoverBorderColor: globalColors.primaryColor,
-              defaultActiveBorderColor: globalColors.primaryColor,
-              defaultActiveColor: globalColors.primaryColor,
-            },
-            Select: {
-              zIndexPopup: 9999,
-            },
-            Tooltip: {
-              zIndexPopup: 9999,
-            },
-            Pagination: {
-              colorPrimary: globalColors.primaryColor,
-              itemActiveBg: globalColors.primaryColor,
-              colorTextActive: globalColors.whiteColor,
-              itemLinkBg: globalColors.whiteColor,
-              itemInputBg: globalColors.whiteColor,
-              colorBgTextHover: globalColors.paginationHoverColor,
-              colorText: "#333",
-            },
-          },
-        }}
-      >
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
         <Provider>
-          <CssBaseline />
           <Router />
         </Provider>
-      </ConfigProvider>
-    </BrowserRouter>
+      </BrowserRouter>
+    </QueryClientProvider>
   );
 };
 

@@ -24,4 +24,7 @@ export function handleProviderTabChange(navigate, id) {
   if (id === "overview") navigate(constants.route.providerOverview);
   else if (id === "menu") navigate(constants.route.menuManagement);
   else if (id === "subscriptions") navigate(constants.route.subscriptions);
+  else if (id === "orders") navigate(constants.route.providerOrders);
+  else if (id === "reviews") navigate(constants.route.providerReviews);
+  else if (id === "availability") navigate(constants.route.menuManagement);
 }

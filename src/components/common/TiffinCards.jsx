@@ -11,7 +11,7 @@ export const SmallCard = ({ id, img, name, rating, cuisine, dist, price, type, b
 
   return (
     <div
-      onClick={() => navigate(constants.route.providerDetails)}
+      onClick={() => navigate(constants.getKitchenRoute(id))}
       className="group bg-surface-container-lowest rounded-[2rem] p-4 hover:bg-white transition-all cursor-pointer shadow-sm hover:shadow-[0_10px_30px_rgba(142,78,20,0.06)] active:scale-[0.98] border border-outline-variant/10 hover:border-primary/10"
     >
       <div className="relative h-48 rounded-[1.5rem] overflow-hidden mb-4 bg-surface-container">
@@ -61,7 +61,7 @@ export const MediumCard = ({ id, img, name, rating, desc, match, tags = [], pric
 
   return (
     <div
-      onClick={() => navigate(constants.route.providerDetails)}
+      onClick={() => navigate(constants.getKitchenRoute(id))}
       className="group relative bg-white/80 backdrop-blur-xl rounded-[2.5rem] overflow-hidden shadow-[0_15px_35px_rgba(142,78,20,0.04)] hover:shadow-[0_20px_50px_rgba(142,78,20,0.08)] border border-white flex flex-col lg:flex-row h-full cursor-pointer hover:-translate-y-1 transition-all duration-500 active:scale-[0.99]"
     >
       <div className="lg:w-2/5 relative h-64 lg:h-auto overflow-hidden">
@@ -125,7 +125,7 @@ export const LargeCard = ({ id, img, name, rating, reviews, quote }) => {
 
   return (
     <div
-      onClick={() => navigate(constants.route.providerDetails)}
+      onClick={() => navigate(constants.getKitchenRoute(id))}
       className="group bg-white/60 backdrop-blur-md p-6 rounded-[2.5rem] shadow-sm hover:shadow-xl border border-white flex gap-6 items-center cursor-pointer hover:-translate-y-1 hover:bg-white transition-all duration-300 active:scale-[0.98]"
     >
       <div className="w-24 h-24 rounded-[1.5rem] overflow-hidden flex-shrink-0 shadow-inner relative">

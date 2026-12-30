@@ -4,12 +4,13 @@ import Header from '../../components/layout/Header';
 import Footer from '../../components/layout/Footer';
 import { injectAssets } from '../../helpers/injectAssets';
 import constants from '../../helpers/constants';
+import MEDIA from '../../helpers/media';
 
 const PLANS = [
   {
     id: "veg",
     featured: false,
-    img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCf-EPf8UsuNwdkQsCTXDpE9oFs0XC-x6n122LGV9MXrBGwQr6naEBnZ9pVMKwkZ_bDSDE3ZMO_FUoldDGcRcp3jLSB8lnppuuDh0vX2QxZaXchzc6pT8_ABmMnoW1IHcU0S06OTakRWQaKx42xmL_J1OH0K0lHT7NhlpJtyKgI2hiAFTtZ5kekL5zYqScMyzyDrojBCgdRLxhbXJWvnfazvf9xgLtbFRhVBGz9gStxSkDKHU8FZyzK0yLjbdifoIRJQL5UzBm5j9CP',
+    img: MEDIA.THALI_NORTH,
     name: 'Standard Veg Lunch',
     desc: 'A balanced meal with 2 rotis, dal, seasonal subzi, rice, and fresh buttermilk.',
     price: '₹180',
@@ -23,7 +24,7 @@ const PLANS = [
   {
     id: "monthly",
     featured: true,
-    img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC4WsPlUUvZvgqXLoGHLLgt8pbrjMeCsUzL8pdkEd5prJi0-n_O4D8CI-urO6YMdXN7AMot2nC1-BeaHLrF9k24Qv_NOoxmxmknhLxv0B20plXmr4OEJ3KZlR4gKCrix427iPsg0J2NIfXvgrOQxp6qvmUzgaMTvXyu6MJ2ipFJtjXlsn5BAi7SrVjKv4hg4-RGWMPN1Ezwn4AG7OHXd4nnSbZYE2hW4E5xysIf7D3M-o02woERFk4MSIktr4G5a-JKEo-BqD1PfEsz',
+    img: MEDIA.THALI_GUJARATI,
     name: 'Monthly Subscription',
     desc: '22 Meals (Lunch or Dinner). Free delivery and one complimentary weekend special treat.',
     price: '₹3,499',
@@ -37,7 +38,7 @@ const PLANS = [
   {
     id: "jain",
     featured: false,
-    img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCtwlpsFk-QqSsoSSF4mxx8anhkIxI88Fn0RBP-Vt6cuxOy2wtXjWCSezrxvCANRabmMGfMGATvD2B2GP1R7dDK8oHVy7wC-IfoDlRFKpXne-563nb4iuSya7iAhyK4QMjZVGJjE4j37L-wcMWwQJPI2m0Ij7QHm8LRD10Q2mITds04u01to7GVqMwdeKybGnkwWtPWst3OYOPgPEPXZfxobI2osRk6nKdpyzwPGHDPogKoHnHSt3GQ9vOhKeIvhVZlwgYuQqj9sPMN',
+    img: MEDIA.THALI_JAIN,
     name: 'Jain Dinner Plan',
     desc: 'Strict Jain preparation without onion, garlic, or root vegetables. Light & Satvik.',
     price: '₹210',
@@ -101,7 +102,7 @@ const ProviderDetail = () => {
                 <img
                   className="w-full h-full object-cover"
                   alt="User avatar"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCADYCbz3js_MNrTmWfgWvsOUPMu5dav0oVNgZ6bfQYjnCQvh2HFoNogKR5fyX0CnwT4damfqIL39oMJpgNmZ8yiUh9D5Xebg7R62XCJkYbpsLzUcTWvb0ZJYc9d403_qX-dAw90Ryc5FPCCJl9LWhhBWO7kiiEk4MkW75j8WY0kbiSLj_BrZXp8uV70wkiE9RXzpwsBJQTziGs7igjoEk0IpH0OnV500ECgyxHAPHBLDEy50w273behgnLi5A5BEC5pXtTCPs5S_hi"
+                  src={MEDIA.AVATAR_USER}
                 />
               </div>
             </div>
@@ -145,7 +146,7 @@ const ProviderDetail = () => {
                 <img
                   className="w-full h-full object-cover"
                   alt="Marigold Kitchen interior"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuANlVBLUtYm5QxPy-q4MmABFo3bNZnPWxVS12y3_obzJhlrQjVqoLH70n8WolljA1caaj3NND4FMyttZw01cAqKltuOjZC-QUh-TzuTk9Puiz83WK8WxyahhNiK3VxLHgNq25pxDdn117c74te109PTcIyGTf1Jpb7RnXOAdkHv0cfu6MwcfQEo1DL9uL64Sl_vsP2ZpKdYdbeD935F_OkiOe4IPXd27eKrSq-_f557YSZGgEXphMGimp8KLcz5cvStjFByWpaqHnGX"
+                  src={MEDIA.KITCHEN_INTERIOR}
                 />
               </div>
             </div>

@@ -4,6 +4,7 @@ import Header from '../../components/layout/Header';
 import Footer from '../../components/layout/Footer';
 import { injectAssets } from '../../helpers/injectAssets';
 import constants from '../../helpers/constants';
+import MEDIA from '../../helpers/media';
 
 const PAYMENT_METHODS = [
   { id: 'upi',     label: 'UPI (PhonePe, Google Pay, BHIM)', icon: 'qr_code_2' },
@@ -68,7 +69,7 @@ const Checkout = () => {
                 <img
                   className="w-full h-full object-cover"
                   alt="User avatar"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCADYCbz3js_MNrTmWfgWvsOUPMu5dav0oVNgZ6bfQYjnCQvh2HFoNogKR5fyX0CnwT4damfqIL39oMJpgNmZ8yiUh9D5Xebg7R62XCJkYbpsLzUcTWvb0ZJYc9d403_qX-dAw90Ryc5FPCCJl9LWhhBWO7kiiEk4MkW75j8WY0kbiSLj_BrZXp8uV70wkiE9RXzpwsBJQTziGs7igjoEk0IpH0OnV500ECgyxHAPHBLDEy50w273behgnLi5A5BEC5pXtTCPs5S_hi"
+                  src={MEDIA.AVATAR_USER}
                 />
               </div>
             </div>
