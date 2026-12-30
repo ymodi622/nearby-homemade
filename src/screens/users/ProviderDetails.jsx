@@ -38,8 +38,13 @@ const ProviderDetail = () => {
     enabled: Boolean(id),
   });
 
+  const { data: reviewsData } = useApiQuery(queryKeys.kitchenReviews(id), `/kitchens/${id}/reviews`, {
+    enabled: Boolean(id),
+  });
+
   const kitchen = data?.kitchen;
   const plans = data?.plans ?? [];
+  const verifiedReviews = reviewsData?.reviews ?? [];
 
   const structuredEntries = Object.entries(kitchen?.structuredScores || {});
 
@@ -275,8 +280,8 @@ const ProviderDetail = () => {
 
             {/* Structured Trust Metrics */}
             {structuredEntries.length > 0 && (
-              <section className="bg-surface-container-low rounded-[2rem] p-10">
-                <h2 className="text-3xl font-black mb-8">Verified Quality Breakdown</h2>
+              <section className="bg-surface-container-low rounded-[2rem] p-10 space-y-8">
+                <h2 className="text-3xl font-black">Verified Quality Breakdown</h2>
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
                   {structuredEntries.map(([metric, score]) => (
                     <div key={metric} className="bg-surface p-5 rounded-2xl text-center">
@@ -287,6 +292,39 @@ const ProviderDetail = () => {
                     </div>
                   ))}
                 </div>
+
+                {verifiedReviews.length > 0 && (
+                  <div className="space-y-4 pt-4 border-t border-outline-variant/15">
+                    <h3 className="text-xl font-bold">Recent Verified Reviews ({verifiedReviews.length})</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {verifiedReviews.slice(0, 6).map((rev) => (
+                        <article key={rev.id} className="bg-surface rounded-2xl p-5 space-y-2 border border-outline-variant/10">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="font-bold text-sm">{rev.customerName}</p>
+                              <p className="text-[11px] text-on-surface-variant">
+                                {rev.deliveryDate ? `${rev.deliveryDate} · ${rev.mealSlot}` : "Verified Order"}
+                              </p>
+                            </div>
+                            <span className="px-2.5 py-1 rounded-full bg-primary/10 text-primary font-black text-xs">
+                              {Number(rev.overallRating).toFixed(1)} ★
+                            </span>
+                          </div>
+                          {rev.comment && <p className="text-sm text-on-surface-variant leading-relaxed">{rev.comment}</p>}
+                          {rev.tags?.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5 pt-1">
+                              {rev.tags.map((tag) => (
+                                <span key={tag} className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-secondary/10 text-secondary">
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </section>
             )}
           </>

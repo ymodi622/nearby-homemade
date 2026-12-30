@@ -10,6 +10,7 @@ export const PROVIDER_NAV_ITEMS = [
   { id: "subscriptions", icon: "card_membership", label: "Subscriptions" },
   { id: "orders", icon: "receipt_long", label: "Orders" },
   { id: "reviews", icon: "star", label: "Reviews" },
+  { id: "settlements", icon: "account_balance_wallet", label: "Settlements" },
   { id: "availability", icon: "toggle_on", label: "Availability" },
 ];
 
@@ -26,5 +27,6 @@ export function handleProviderTabChange(navigate, id) {
   else if (id === "subscriptions") navigate(constants.route.subscriptions);
   else if (id === "orders") navigate(constants.route.providerOrders);
   else if (id === "reviews") navigate(constants.route.providerReviews);
+  else if (id === "settlements") navigate(constants.route.providerSettlements);
   else if (id === "availability") navigate(constants.route.menuManagement);
 }

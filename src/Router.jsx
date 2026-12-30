@@ -26,6 +26,7 @@ const MenuManagement = lazy(() => import("./screens/providers/MenuManagement"));
 const ProviderSubscriptions = lazy(() => import("./screens/providers/Subscriptions"));
 const ProviderOrders = lazy(() => import("./screens/providers/Orders"));
 const ProviderReviews = lazy(() => import("./screens/providers/Reviews"));
+const ProviderSettlements = lazy(() => import("./screens/providers/Settlements"));
 const UserOnboarding = lazy(() => import("./screens/users/Onboarding"));
 const PlanDescription = lazy(() => import("./screens/users/PlanDescription"));
 const Settings = lazy(() => import("./screens/others/settings/Settings"));
@@ -157,6 +158,10 @@ const Router = () => (
     <Route
       path={constants.route.providerReviews}
       element={<ProtectedWrapper component={<ProviderReviews />} allowedRoles={PROVIDER_ROLES} />}
+    />
+    <Route
+      path={constants.route.providerSettlements}
+      element={<ProtectedWrapper component={<ProviderSettlements />} allowedRoles={PROVIDER_ROLES} />}
     />
 
     {/* Admin & Ops Console Routes */}

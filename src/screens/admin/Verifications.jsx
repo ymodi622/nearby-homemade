@@ -4,6 +4,14 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../Context";
 import constants from "../../helpers/constants";
 import { apiClient, queryClient, queryKeys, useApiQuery } from "../../helpers/queries";
+import { AdminReviewsPanel, AdminSettlementsPanel, AdminSupportPanel } from "./AdminOpsPanels";
+
+const CONSOLE_TABS = [
+  { id: "kyc", label: "Kitchen KYC", icon: "verified_user" },
+  { id: "support", label: "Support & Disputes", icon: "support_agent" },
+  { id: "settlements", label: "Settlements & GST", icon: "account_balance_wallet" },
+  { id: "reviews", label: "Review Moderation", icon: "reviews" },
+];
 
 const STATUS_TABS = [
   { id: "pending", label: "Pending Review" },
@@ -25,6 +33,7 @@ const AdminVerifications = () => {
   const navigate = useNavigate();
   const { user, logout, refreshSession } = useAuth();
 
+  const [consoleTab, setConsoleTab] = useState("kyc");
   const [statusFilter, setStatusFilter] = useState("pending");
   const [selectedId, setSelectedId] = useState(null);
   const [decisionReason, setDecisionReason] = useState("");
@@ -104,14 +113,14 @@ const AdminVerifications = () => {
   return (
     <div className="min-h-screen bg-surface text-on-surface font-manrope p-6 lg:p-10">
       <div className="max-w-7xl mx-auto">
-        <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <div>
             <span className="text-xs font-black uppercase tracking-widest text-primary">Internal Operations</span>
             <h1 className="text-3xl lg:text-4xl font-extrabold font-headline tracking-tight mt-1">
-              Kitchen Verification <span className="italic font-serif text-primary">Console</span>
+              Admin & Ops <span className="italic font-serif text-primary">Console</span>
             </h1>
             <p className="text-sm text-on-surface-variant mt-1">
-              Signed in as {user?.email || user?.phone} • FSSAI & Hygiene Gatekeeper
+              Signed in as {user?.email || user?.phone} • KYC, Disputes, Weekly GST Settlements & Moderation
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -166,7 +175,32 @@ const AdminVerifications = () => {
         )}
 
         {/* Filter Tabs */}
+        {/* Top Console Switcher */}
         <div className="flex flex-wrap gap-2 mb-6">
+          {CONSOLE_TABS.map((tab) => (
+            <button
+              type="button"
+              key={tab.id}
+              onClick={() => setConsoleTab(tab.id)}
+              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-black uppercase tracking-wider transition-all ${
+                consoleTab === tab.id
+                  ? "bg-on-surface text-white shadow-md"
+                  : "bg-white text-on-surface-variant border border-outline-variant/20 hover:border-primary/40"
+              }`}
+            >
+              <span className="material-symbols-outlined text-base">{tab.icon}</span>
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {consoleTab === "support" && <AdminSupportPanel />}
+        {consoleTab === "settlements" && <AdminSettlementsPanel />}
+        {consoleTab === "reviews" && <AdminReviewsPanel />}
+
+        {consoleTab === "kyc" && (
+          <>
+            <div className="flex flex-wrap gap-2 mb-6">
           {STATUS_TABS.map((tab) => (
             <button
               key={tab.id}
@@ -366,6 +400,8 @@ const AdminVerifications = () => {
             ) : null}
           </div>
         </div>
+          </>
+        )}
       </div>
     </div>
   );

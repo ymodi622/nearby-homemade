@@ -172,6 +172,16 @@ export const queryKeys = {
   providerPrepSheet: (date, slot) => ["provider", "prep-sheet", date, slot],
   providerOrders: (filters) => ["provider", "orders", filters || {}],
   providerReviews: (filters) => ["provider", "reviews", filters || {}],
+  eligibleReviewOrders: ["reviews", "eligible-orders"],
+  myReviews: ["reviews", "me"],
+  kitchenReviews: (id) => ["kitchens", id, "reviews"],
+  notifications: ["notifications", "me"],
+  notificationPreferences: ["notifications", "preferences"],
+  mySupportTickets: ["support", "tickets", "me"],
+  adminSupportTickets: (status) => ["admin", "support", "tickets", status || "all"],
+  providerSettlements: ["provider", "settlements"],
+  adminSettlements: (status) => ["admin", "settlements", status || "all"],
+  adminReviews: ["admin", "reviews"],
 };
 
 /**

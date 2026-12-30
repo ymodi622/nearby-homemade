@@ -62,6 +62,7 @@ const constants = {
     subscriptions: "/provider/subscriptions",
     providerOrders: "/provider/orders",
     providerReviews: "/provider/reviews",
+    providerSettlements: "/provider/settlements",
     adminVerifications: "/admin/verifications",
     changePassword: "/change-password",
   },

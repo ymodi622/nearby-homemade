@@ -151,6 +151,11 @@ const UserDashboard = () => {
   const [pauseEndDate, setPauseEndDate] = useState("");
   const [pauseReason, setPauseReason] = useState("");
 
+  // 1-tap meal issue report modal state
+  const [issueModalOrder, setIssueModalOrder] = useState(null);
+  const [issueType, setIssueType] = useState("late");
+  const [issueDescription, setIssueDescription] = useState("");
+
   // Taste preferences local state
   const [dietTypes, setDietTypes] = useState([]);
   const [spiceLevel, setSpiceLevel] = useState(2);
@@ -483,16 +488,38 @@ const UserDashboard = () => {
                               </div>
                             )}
 
-                            {order.status === "delivered" && order.deliveryProofUrl && (
-                              <a
-                                href={order.deliveryProofUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="text-xs font-bold text-primary underline"
+                            <div className="flex flex-wrap items-center gap-2">
+                              {order.status === "delivered" && order.deliveryProofUrl && (
+                                <a
+                                  href={order.deliveryProofUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="text-xs font-bold text-primary underline mr-2"
+                                >
+                                  View Delivery Proof
+                                </a>
+                              )}
+                              {order.status === "delivered" && (
+                                <button
+                                  type="button"
+                                  onClick={() => navigate(`${constants.route.review}?orderId=${order.id}`)}
+                                  className="px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:opacity-90 transition-opacity"
+                                >
+                                  Rate Meal
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setIssueModalOrder(order);
+                                  setIssueType("late");
+                                  setIssueDescription("");
+                                }}
+                                className="px-3.5 py-2 rounded-xl border border-outline-variant/30 text-on-surface-variant text-xs font-bold hover:border-error hover:text-error transition-colors"
                               >
-                                View Delivery Proof
-                              </a>
-                            )}
+                                Report Issue
+                              </button>
+                            </div>
                           </div>
 
                           {/* Status Stepper */}
@@ -1070,6 +1097,98 @@ const UserDashboard = () => {
                 className="px-5 py-2.5 rounded-xl bg-amber-600 text-white text-xs font-black uppercase tracking-wider disabled:opacity-50"
               >
                 {pauseMutation.isPending ? "Pausing..." : "Confirm Pause"}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* 1-Tap Meal Issue Report Modal */}
+      {issueModalOrder && (
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              try {
+                const res = await apiClient.post("/support/tickets", {
+                  dailyOrderId: issueModalOrder.id,
+                  issueType,
+                  description: issueDescription.trim(),
+                });
+                setFeedback({
+                  type: "success",
+                  text: `Support ticket ${res?.ticket?.ticketCode || ""} submitted. Our ops team will review and credit your wallet if applicable.`,
+                });
+                setIssueModalOrder(null);
+                setIssueDescription("");
+              } catch (err) {
+                setFeedback({ type: "error", text: err?.message || "Could not submit issue report." });
+              }
+            }}
+            className="bg-white rounded-[2rem] p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-5"
+          >
+            <div>
+              <h3 className="text-xl font-black font-headline">Report Meal Issue</h3>
+              <p className="text-xs text-on-surface-variant mt-1">
+                Order #{issueModalOrder.orderCode} · {issueModalOrder.kitchenName}
+              </p>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-[10px] font-black uppercase tracking-widest text-on-surface-variant block">
+                Issue Category
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  { id: "late", label: "Late Delivery" },
+                  { id: "missing_item", label: "Missing Item" },
+                  { id: "spilled", label: "Spilled / Damaged" },
+                  { id: "quality_issue", label: "Quality Issue" },
+                ].map((opt) => (
+                  <button
+                    type="button"
+                    key={opt.id}
+                    onClick={() => setIssueType(opt.id)}
+                    className={`px-3 py-2.5 rounded-xl text-xs font-bold border transition-all ${
+                      issueType === opt.id
+                        ? "bg-primary text-white border-primary"
+                        : "border-outline-variant/30 text-on-surface-variant hover:border-primary/40"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label className="text-[10px] font-black uppercase tracking-widest text-on-surface-variant block mb-1">
+                Describe what happened
+              </label>
+              <textarea
+                rows={3}
+                required
+                minLength={5}
+                value={issueDescription}
+                onChange={(e) => setIssueDescription(e.target.value)}
+                placeholder="Share quick details so our ops desk can resolve or issue instant wallet credit..."
+                className="w-full px-3 py-2.5 rounded-xl border border-outline-variant/30 text-sm outline-none focus:border-primary"
+              />
+            </div>
+
+            <div className="flex justify-end gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setIssueModalOrder(null)}
+                className="px-5 py-2.5 rounded-xl border border-outline-variant/30 text-xs font-bold"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-5 py-2.5 rounded-xl bg-error text-white text-xs font-black uppercase tracking-wider hover:opacity-90"
+              >
+                Submit Report
               </button>
             </div>
           </form>
