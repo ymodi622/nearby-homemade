@@ -1,140 +1,309 @@
-import { memo } from "react";
-import { useNavigate } from "react-router-dom";
+import { memo, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+
+import { ROLES, useAuth } from "../../Context";
 import constants from "../../helpers/constants";
+import { apiClient } from "../../helpers/queries";
 
 const Login = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { login } = useAuth();
+
+  const [mode, setMode] = useState("otp"); // "otp" | "admin"
+  const [phone, setPhone] = useState("");
+  const [otp, setOtp] = useState("");
+  const [otpSent, setOtpSent] = useState(false);
+  const [devOtpHint, setDevOtpHint] = useState("");
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [totpCode, setTotpCode] = useState("");
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [statusMessage, setStatusMessage] = useState("");
+
+  const redirectAfterLogin = (user) => {
+    const requestedPath = location.state?.from?.pathname;
+    if (requestedPath && requestedPath !== constants.route.login) {
+      navigate(requestedPath, { replace: true });
+      return;
+    }
+
+    if (user?.role === ROLES.ADMIN) {
+      navigate(constants.route.adminVerifications, { replace: true });
+    } else if (user?.role === ROLES.PROVIDER) {
+      navigate(user?.provider ? constants.route.providerOverview : constants.route.businessDetails, { replace: true });
+    } else {
+      navigate(constants.route.discovery, { replace: true });
+    }
+  };
+
+  const handleSendOtp = async (e) => {
+    e.preventDefault();
+    setError("");
+    setStatusMessage("");
+    setIsSubmitting(true);
+    try {
+      const res = await apiClient.post("/auth/otp/send", { phone });
+      setOtpSent(true);
+      setDevOtpHint(res?.devOtp || "");
+      setStatusMessage(`OTP sent to ${res?.phone || phone}. Valid for 5 minutes.`);
+    } catch (err) {
+      setError(err?.message || "Could not send OTP. Please check your mobile number.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleVerifyOtp = async (e) => {
+    e.preventDefault();
+    setError("");
+    setIsSubmitting(true);
+    try {
+      const res = await apiClient.post("/auth/otp/verify", { phone, otp });
+      login(res.user);
+      redirectAfterLogin(res.user);
+    } catch (err) {
+      setError(err?.message || "Invalid or expired OTP.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleAdminLogin = async (e) => {
+    e.preventDefault();
+    setError("");
+    setIsSubmitting(true);
+    try {
+      const payload = {
+        email: email.trim(),
+        password,
+        ...(totpCode.trim() ? { totpCode: totpCode.trim() } : {}),
+      };
+      const res = await apiClient.post("/auth/admin/login", payload);
+      login(res.user);
+      redirectAfterLogin(res.user);
+    } catch (err) {
+      setError(err?.message || "Admin sign-in failed.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <div className="relative min-h-screen flex items-center justify-center font-manrope overflow-hidden bg-surface selection:bg-primary/20 selection:text-primary">
-      {/* Immersive Organic Background */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        {/* Animated Mesh Gradients */}
         <div className="absolute -top-[10%] -left-[10%] w-[60%] h-[60%] bg-primary-container/40 rounded-full blur-[120px] mix-blend-multiply animate-[pulse_8s_ease-in-out_infinite]"></div>
         <div className="absolute bottom-[0%] right-[0%] w-[70%] h-[70%] bg-secondary-container/30 rounded-full blur-[150px] mix-blend-multiply animate-[pulse_10s_ease-in-out_infinite_1s]"></div>
         <div className="absolute top-[30%] left-[30%] w-[40%] h-[40%] bg-white/40 rounded-full blur-[100px] mix-blend-overlay"></div>
-
-        {/* Subtle noise overlay for texture */}
         <div className="absolute inset-0 opacity-[0.03] bg-texture-stardust mix-blend-overlay"></div>
       </div>
 
-      {/* Back to Home Navigation */}
       <button
+        type="button"
         onClick={() => navigate(constants.route.root)}
         className="absolute top-6 left-6 z-20 w-12 h-12 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-on-surface hover:bg-white/40 hover:scale-105 transition-all duration-300 shadow-sm"
       >
         <span className="material-symbols-outlined text-xl">arrow_back</span>
       </button>
 
-      {/* Floating Glassmorphism Form Container */}
       <main className="relative z-10 w-full max-w-[480px] p-6 sm:p-10 md:p-12 mx-4 bg-surface/70 backdrop-blur-2xl rounded-[2.5rem] shadow-[0_30px_60px_rgba(142,78,20,0.15)] border border-white/50">
-        {/* Brand Header */}
-        <div className="flex justify-center mb-10">
+        <div className="flex justify-center mb-8">
           <div className="flex items-center justify-center w-16 h-16 bg-gradient-to-br from-primary to-primary-container rounded-2xl shadow-lg shadow-primary/20 transform rotate-3 hover:rotate-0 transition-transform duration-500">
             <span className="material-symbols-outlined text-white text-3xl font-light">local_dining</span>
           </div>
         </div>
 
-        <div className="text-center mb-10">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-on-surface font-headline tracking-tight mb-3">Welcome Back</h1>
-          <p className="text-on-surface-variant font-body text-base">
-            Your personalized <span className="italic font-serif text-primary">tiffin</span> awaits.
+        <div className="text-center mb-8">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-on-surface font-headline tracking-tight mb-2">Welcome Back</h1>
+          <p className="text-on-surface-variant font-body text-sm sm:text-base">
+            Sign in for your personalized <span className="italic font-serif text-primary">home-cooked tiffin</span>.
           </p>
         </div>
 
-        <div className="space-y-6">
-          <div className="space-y-5">
-            {/* Email Input */}
+        {/* Auth Mode Switch */}
+        <div className="flex p-1 bg-white/40 backdrop-blur-sm border border-white/60 rounded-2xl mb-6">
+          <button
+            type="button"
+            onClick={() => {
+              setMode("otp");
+              setError("");
+            }}
+            className={`flex-1 py-2.5 text-xs font-black uppercase tracking-wider rounded-xl transition-all ${
+              mode === "otp" ? "bg-primary text-white shadow-sm" : "text-on-surface-variant hover:text-primary"
+            }`}
+          >
+            Mobile OTP
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setMode("admin");
+              setError("");
+            }}
+            className={`flex-1 py-2.5 text-xs font-black uppercase tracking-wider rounded-xl transition-all ${
+              mode === "admin" ? "bg-primary text-white shadow-sm" : "text-on-surface-variant hover:text-primary"
+            }`}
+          >
+            Admin / Ops
+          </button>
+        </div>
+
+        {error && (
+          <div className="mb-5 p-4 rounded-2xl bg-error/10 border border-error/20 text-error text-sm font-semibold">
+            {error}
+          </div>
+        )}
+
+        {statusMessage && (
+          <div className="mb-5 p-4 rounded-2xl bg-secondary/10 border border-secondary/20 text-secondary text-sm font-semibold">
+            <p>{statusMessage}</p>
+            {devOtpHint && <p className="mt-1 text-xs font-mono">Dev OTP: {devOtpHint}</p>}
+          </div>
+        )}
+
+        {mode === "otp" ? (
+          <form onSubmit={otpSent ? handleVerifyOtp : handleSendOtp} className="space-y-5">
             <div className="group relative">
               <label className="block text-[10px] font-black uppercase tracking-widest text-on-surface-variant/80 mb-2 ml-2 font-label">
-                Email Address
+                Indian Mobile Number
               </label>
               <div className="relative flex items-center">
-                <span className="material-symbols-outlined absolute left-4 text-on-surface-variant/50 group-focus-within:text-primary transition-colors text-xl">
-                  mail
-                </span>
+                <span className="absolute left-4 text-sm font-bold text-on-surface-variant">+91</span>
                 <input
-                  className="w-full pl-12 pr-5 py-4 bg-white/50 backdrop-blur-sm border border-white/40 rounded-2xl focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all text-on-surface placeholder:text-on-surface-variant/40 shadow-inner font-body"
-                  placeholder="name@example.com"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  disabled={otpSent}
+                  required
+                  className="w-full pl-14 pr-5 py-4 bg-white/60 backdrop-blur-sm border border-white/40 rounded-2xl focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all text-on-surface placeholder:text-on-surface-variant/40 shadow-inner font-body disabled:opacity-70"
+                  placeholder="98765 43210"
+                  type="tel"
+                />
+              </div>
+            </div>
+
+            {otpSent && (
+              <div className="group relative">
+                <div className="flex justify-between items-center mb-2 mx-2">
+                  <label className="block text-[10px] font-black uppercase tracking-widest text-on-surface-variant/80 font-label">
+                    6-Digit OTP
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOtpSent(false);
+                      setOtp("");
+                      setDevOtpHint("");
+                      setStatusMessage("");
+                    }}
+                    className="text-xs font-bold text-primary hover:underline"
+                  >
+                    Change number
+                  </button>
+                </div>
+                <div className="relative flex items-center">
+                  <span className="material-symbols-outlined absolute left-4 text-on-surface-variant/50 text-xl">pin</span>
+                  <input
+                    value={otp}
+                    onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                    required
+                    inputMode="numeric"
+                    maxLength={6}
+                    className="w-full pl-12 pr-5 py-4 bg-white/60 backdrop-blur-sm border border-white/40 rounded-2xl focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all text-on-surface tracking-[0.35em] font-bold text-lg shadow-inner"
+                    placeholder="••••••"
+                    type="text"
+                  />
+                </div>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="group relative w-full overflow-hidden bg-primary text-on-primary font-bold py-4 rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-60"
+            >
+              <span className="relative z-10 font-label tracking-wide text-base">
+                {isSubmitting ? "Please wait..." : otpSent ? "Verify & Sign In" : "Send OTP"}
+              </span>
+              <span className="material-symbols-outlined relative z-10 group-hover:translate-x-1 transition-transform">east</span>
+            </button>
+          </form>
+        ) : (
+          <form onSubmit={handleAdminLogin} className="space-y-5">
+            <div className="group relative">
+              <label className="block text-[10px] font-black uppercase tracking-widest text-on-surface-variant/80 mb-2 ml-2 font-label">
+                Admin Email
+              </label>
+              <div className="relative flex items-center">
+                <span className="material-symbols-outlined absolute left-4 text-on-surface-variant/50 text-xl">mail</span>
+                <input
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  className="w-full pl-12 pr-5 py-4 bg-white/60 backdrop-blur-sm border border-white/40 rounded-2xl focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all text-on-surface shadow-inner font-body"
+                  placeholder="ops@nearbyhomemade.in"
                   type="email"
                 />
               </div>
             </div>
 
-            {/* Password Input */}
             <div className="group relative">
-              <div className="flex justify-between items-center mb-2 mx-2">
-                <label className="block text-[10px] font-black uppercase tracking-widest text-on-surface-variant/80 font-label">Password</label>
-                <a className="text-xs font-bold text-primary hover:text-primary-container hover:underline transition-colors font-body" href="#">
-                  Forgot password?
-                </a>
-              </div>
+              <label className="block text-[10px] font-black uppercase tracking-widest text-on-surface-variant/80 mb-2 ml-2 font-label">
+                Password
+              </label>
               <div className="relative flex items-center">
-                <span className="material-symbols-outlined absolute left-4 text-on-surface-variant/50 group-focus-within:text-primary transition-colors text-xl">
-                  lock
-                </span>
+                <span className="material-symbols-outlined absolute left-4 text-on-surface-variant/50 text-xl">lock</span>
                 <input
-                  className="w-full pl-12 pr-5 py-4 bg-white/50 backdrop-blur-sm border border-white/40 rounded-2xl focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all text-on-surface placeholder:text-on-surface-variant/40 shadow-inner font-body"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  className="w-full pl-12 pr-5 py-4 bg-white/60 backdrop-blur-sm border border-white/40 rounded-2xl focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all text-on-surface shadow-inner font-body"
                   placeholder="••••••••"
                   type="password"
                 />
               </div>
             </div>
-          </div>
 
-          {/* Login Button */}
-          <button
-            onClick={() => navigate(constants.route.discovery)}
-            className="group relative w-full overflow-hidden bg-primary text-on-primary font-bold py-4 rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 mt-4"
-          >
-            <span className="relative z-10 font-label tracking-wide text-lg">Sign In</span>
-            <span className="material-symbols-outlined relative z-10 group-hover:translate-x-1 transition-transform duration-300">east</span>
-            <div className="absolute inset-0 bg-white/20 transform -skew-x-12 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
-          </button>
-        </div>
+            <div className="group relative">
+              <label className="block text-[10px] font-black uppercase tracking-widest text-on-surface-variant/80 mb-2 ml-2 font-label">
+                TOTP Authenticator Code (if MFA enabled)
+              </label>
+              <div className="relative flex items-center">
+                <span className="material-symbols-outlined absolute left-4 text-on-surface-variant/50 text-xl">security</span>
+                <input
+                  value={totpCode}
+                  onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                  inputMode="numeric"
+                  maxLength={6}
+                  className="w-full pl-12 pr-5 py-4 bg-white/60 backdrop-blur-sm border border-white/40 rounded-2xl focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all text-on-surface tracking-[0.25em] font-bold shadow-inner"
+                  placeholder="6-digit code"
+                  type="text"
+                />
+              </div>
+            </div>
 
-        <div className="relative flex items-center py-8">
-          <div className="flex-grow border-t border-outline-variant/30"></div>
-          <span className="flex-shrink mx-4 text-[10px] font-black text-outline-variant uppercase tracking-widest font-label">Or continue with</span>
-          <div className="flex-grow border-t border-outline-variant/30"></div>
-        </div>
-
-        {/* Social Login */}
-        <button className="w-full flex items-center justify-center gap-3 px-5 py-4 bg-white/40 backdrop-blur-sm border border-white/50 rounded-2xl hover:bg-white/60 transition-all duration-300 font-bold text-on-surface shadow-sm group">
-          <svg className="w-5 h-5 group-hover:scale-110 transition-transform" viewBox="0 0 24 24">
-            <path
-              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-              fill="#4285F4"
-            />
-            <path
-              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-              fill="#34A853"
-            />
-            <path
-              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"
-              fill="#FBBC05"
-            />
-            <path
-              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-              fill="#EA4335"
-            />
-          </svg>
-          Google
-        </button>
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="group relative w-full overflow-hidden bg-primary text-on-primary font-bold py-4 rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-60"
+            >
+              <span className="relative z-10 font-label tracking-wide text-base">
+                {isSubmitting ? "Signing In..." : "Sign In to Ops Console"}
+              </span>
+              <span className="material-symbols-outlined relative z-10">shield_person</span>
+            </button>
+          </form>
+        )}
 
         <p className="text-center text-sm text-on-surface-variant font-body mt-8">
-          Don't have an account?{" "}
-          <a className="text-primary font-bold hover:text-primary-container hover:underline transition-colors" href={constants.route.registration}>
-            Sign up here
-          </a>
+          New to TiffinAI?{" "}
+          <Link className="text-primary font-bold hover:text-primary-container hover:underline transition-colors" to={constants.route.registration}>
+            Create an account
+          </Link>
         </p>
       </main>
-
-      <style>{`
-        @keyframes shimmer {
-          100% { transform: translateX(200%) skewX(-12deg); }
-        }
-      `}</style>
     </div>
   );
 };

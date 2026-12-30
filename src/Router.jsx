@@ -32,6 +32,7 @@ const Settings = lazy(() => import("./screens/others/settings/Settings"));
 const Passwords = lazy(() => import("./screens/others/settings/Passwords"));
 const Notifications = lazy(() => import("./screens/others/notification/Notifications"));
 const Reports = lazy(() => import("./screens/others/reports/Reports"));
+const AdminVerifications = lazy(() => import("./screens/admin/Verifications"));
 
 const SuspenseWrapper = ({ component }) => <Suspense fallback={<Loading alwaysLoading />}>{component}</Suspense>;
 
@@ -64,6 +65,7 @@ const NotFound = () => (
 
 const CONSUMER_ROLES = [ROLES.CONSUMER, ROLES.ADMIN];
 const PROVIDER_ROLES = [ROLES.PROVIDER, ROLES.ADMIN];
+const ADMIN_ROLES = [ROLES.ADMIN];
 const ANY_AUTHENTICATED_ROLE = [ROLES.CONSUMER, ROLES.PROVIDER, ROLES.RIDER, ROLES.ADMIN];
 
 const Router = () => (
@@ -155,6 +157,12 @@ const Router = () => (
     <Route
       path={constants.route.providerReviews}
       element={<ProtectedWrapper component={<ProviderReviews />} allowedRoles={PROVIDER_ROLES} />}
+    />
+
+    {/* Admin & Ops Console Routes */}
+    <Route
+      path={constants.route.adminVerifications}
+      element={<ProtectedWrapper component={<AdminVerifications />} allowedRoles={ADMIN_ROLES} />}
     />
 
     {/* Fallback */}

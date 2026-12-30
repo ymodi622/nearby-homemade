@@ -71,9 +71,27 @@ export function buildQueryString(params = {}) {
  * @param {AbortSignal} [options.signal]
  * @returns {Promise<T>}
  */
+let refreshPromise = null;
+
+async function attemptSessionRefresh(baseUrl) {
+  if (!refreshPromise) {
+    refreshPromise = fetch(`${baseUrl}/auth/refresh`, {
+      method: "POST",
+      credentials: "include",
+      headers: { Accept: "application/json" },
+    })
+      .then((res) => res.ok)
+      .catch(() => false)
+      .finally(() => {
+        refreshPromise = null;
+      });
+  }
+  return refreshPromise;
+}
+
 export async function apiRequest(
   path,
-  { method = "GET", params, body, headers = {}, idempotencyKey, signal } = {}
+  { method = "GET", params, body, headers = {}, idempotencyKey, signal, _retried = false } = {}
 ) {
   const baseUrl = envs.API_URL.replace(/\/+$/, "");
   const normalizedPath = path.startsWith("http") ? path : `${baseUrl}${path.startsWith("/") ? "" : "/"}${path}`;
@@ -94,6 +112,14 @@ export async function apiRequest(
     body: body === undefined ? undefined : isFormData ? body : JSON.stringify(body),
     signal,
   });
+
+  const isAuthEndpoint = normalizedPath.includes("/auth/");
+  if (response.status === 401 && !_retried && !isAuthEndpoint) {
+    const refreshed = await attemptSessionRefresh(baseUrl);
+    if (refreshed) {
+      return apiRequest(path, { method, params, body, headers, idempotencyKey, signal, _retried: true });
+    }
+  }
 
   const contentType = response.headers.get("content-type") || "";
   const isJson = contentType.includes("application/json");
@@ -124,6 +150,12 @@ export const apiClient = {
  */
 export const queryKeys = {
   me: ["auth", "me"],
+  providerMe: ["provider", "me"],
+  providerPlans: ["provider", "plans"],
+  providerPlan: (id) => ["provider", "plans", id],
+  providerHolidays: ["provider", "holidays"],
+  adminProviders: (status) => ["admin", "providers", status || "all"],
+  adminProviderDetail: (id) => ["admin", "providers", "detail", id],
   kitchens: (filters) => ["discovery", "kitchens", filters || {}],
   kitchen: (id) => ["kitchens", id],
   plan: (id) => ["plans", id],
