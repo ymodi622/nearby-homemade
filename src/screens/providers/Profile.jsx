@@ -1,4 +1,4 @@
-import React, { memo } from "react";
+import { memo } from "react";
 import Sidebar from "../../components/layout/sidebar/Sidebar";
 import ProfileEditor from "../../components/common/ProfileEditor";
 import { useNavigate } from "react-router-dom";
@@ -12,10 +12,10 @@ const ProviderProfile = () => {
     username: "Chef Amara",
     email: "amara.kitchen@example.com",
     phone: "+91 87654 32109",
-    location: "Sunrise Avenue, San Francisco, CA",
+    location: "Navrangpura, Ahmedabad, Gujarat",
   };
 
-  const handleSave = (data) => {
+  const handleSave = () => {
     // Save Provider Profile data to backend API (placeholder to be integrated)
   };
 
