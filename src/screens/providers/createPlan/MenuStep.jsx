@@ -59,7 +59,7 @@ const MenuStep = () => {
       </div>
 
       <div className="space-y-8">
-        <div className="bg-surface-container-lowest p-8 rounded-[2rem] border border-outline-variant/20 shadow-sm">
+        <div className="bg-surface-container-lowest p-8 rounded-4xl border border-outline-variant/20 shadow-sm">
           <h4 className="text-lg font-black flex items-center gap-2 mb-6">
             <span className="material-symbols-outlined text-primary">lunch_dining</span>
             Common Meal Components
@@ -134,7 +134,7 @@ const MenuStep = () => {
         </div>
 
         {menuType === "Fixed" ? (
-          <div className="bg-surface-container-lowest p-8 rounded-[2rem] border border-outline-variant/20 shadow-sm">
+          <div className="bg-surface-container-lowest p-8 rounded-4xl border border-outline-variant/20 shadow-sm">
             <h4 className="text-lg font-black flex items-center gap-2 mb-6">
               <span className="material-symbols-outlined text-primary">event_note</span>
               Weekly Rotating Schedule
@@ -155,7 +155,7 @@ const MenuStep = () => {
             </div>
           </div>
         ) : (
-          <div className="p-8 bg-primary/5 border-2 border-dashed border-primary/20 rounded-[2rem] text-center">
+          <div className="p-8 bg-primary/5 border-2 border-dashed border-primary/20 rounded-4xl text-center">
             <span className="material-symbols-outlined text-4xl text-primary mb-4">auto_awesome</span>
             <p className="text-on-surface font-bold mb-2">Dynamic Selection Mode</p>
             <p className="text-sm text-on-surface-variant max-w-sm mx-auto">

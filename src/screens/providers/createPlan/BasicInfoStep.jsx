@@ -32,7 +32,7 @@ const BasicInfoStep = () => {
         <div className="space-y-2">
           <label className="text-xs font-black tracking-widest uppercase text-on-surface-variant ml-1">Plan Description</label>
           <textarea
-            className="w-full bg-surface-container-lowest border-outline-variant/20 border-2 rounded-2xl p-4 text-lg focus:ring-primary focus:border-primary transition-all outline-none min-h-[120px]"
+            className="w-full bg-surface-container-lowest border-outline-variant/20 border-2 rounded-2xl p-4 text-lg focus:ring-primary focus:border-primary transition-all outline-none min-h-30"
             placeholder="Short description (home-style, low oil, freshly made phulkas, etc.)"
             {...register("description")}
           />

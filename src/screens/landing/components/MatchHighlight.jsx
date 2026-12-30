@@ -47,7 +47,7 @@ const MatchHighlight = () => {
         <div className="lg:w-1/2 w-full relative z-10">
           <div className="bg-surface p-8 sm:p-10 rounded-[3rem] shadow-2xl border border-outline-variant/40 relative overflow-hidden group">
             {/* Glossy overlay */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-white/40 to-transparent pointer-events-none z-10"></div>
+            <div className="absolute inset-0 bg-linear-to-tr from-white/40 to-transparent pointer-events-none z-10"></div>
 
             <div className="relative z-20 flex flex-col gap-8">
               <div className="flex justify-between items-center border-b border-surface-container-highest pb-6">
@@ -68,7 +68,7 @@ const MatchHighlight = () => {
                 />
                 <div className="flex-1 space-y-4 w-full">
                   <div className="h-5 w-3/4 bg-surface-container-high rounded-full overflow-hidden relative">
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"></div>
+                    <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/50 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"></div>
                   </div>
                   <div className="h-5 w-1/2 bg-surface-container-high rounded-full"></div>
                   <div className="flex gap-3 pt-4">
@@ -85,7 +85,7 @@ const MatchHighlight = () => {
                     <span className="text-primary">Med-Low</span>
                   </div>
                   <div className="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden relative">
-                    <div className="w-1/3 h-full bg-gradient-to-r from-primary-container to-primary rounded-full relative">
+                    <div className="w-1/3 h-full bg-linear-to-r from-primary-container to-primary rounded-full relative">
                       <div className="absolute right-0 top-0 w-3 h-3 bg-white rounded-full shadow-sm"></div>
                     </div>
                   </div>
@@ -97,7 +97,7 @@ const MatchHighlight = () => {
                     <span className="text-secondary">Excellent</span>
                   </div>
                   <div className="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden relative">
-                    <div className="w-[85%] h-full bg-gradient-to-r from-secondary-container to-secondary rounded-full relative">
+                    <div className="w-[85%] h-full bg-linear-to-r from-secondary-container to-secondary rounded-full relative">
                       <div className="absolute right-0 top-0 w-3 h-3 bg-white rounded-full shadow-sm"></div>
                     </div>
                   </div>

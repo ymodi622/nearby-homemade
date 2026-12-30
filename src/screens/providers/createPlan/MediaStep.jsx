@@ -44,7 +44,7 @@ const MediaStep = () => {
         <div className="space-y-4">
           <h4 className="text-xs font-black uppercase tracking-widest text-on-surface-variant ml-1">Uploaded Previews</h4>
           {uploadedImages.length === 0 ? (
-            <div className="p-8 border-2 border-dashed border-outline-variant/20 rounded-[2rem] text-center text-on-surface-variant/60 text-sm italic">
+            <div className="p-8 border-2 border-dashed border-outline-variant/20 rounded-4xl text-center text-on-surface-variant/60 text-sm italic">
               No photos uploaded yet.
             </div>
           ) : (
@@ -79,7 +79,7 @@ const MediaStep = () => {
         <div className="space-y-4">
           <h4 className="text-xs font-black uppercase tracking-widest text-on-surface-variant ml-1 font-medium">Upload Area</h4>
           {uploadedImages.length < MAX_IMAGES ? (
-            <label className="relative flex flex-col items-center justify-center p-10 bg-surface-container-low border-2 border-dashed border-outline-variant/30 hover:border-primary/40 rounded-[2rem] cursor-pointer transition-all min-h-[220px] text-center">
+            <label className="relative flex flex-col items-center justify-center p-10 bg-surface-container-low border-2 border-dashed border-outline-variant/30 hover:border-primary/40 rounded-4xl cursor-pointer transition-all min-h-55 text-center">
               <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
               <div className="w-16 h-16 rounded-full bg-white shadow-sm flex items-center justify-center mb-4 text-primary">
                 <span className="material-symbols-outlined text-3xl">add_a_photo</span>
@@ -91,7 +91,7 @@ const MediaStep = () => {
               <span className="text-[10px] text-on-surface-variant/60 mt-1">JPG or PNG (max 5MB)</span>
             </label>
           ) : (
-            <div className="p-8 bg-green-50 border border-green-200 rounded-[2rem] text-center">
+            <div className="p-8 bg-green-50 border border-green-200 rounded-4xl text-center">
               <span className="material-symbols-outlined text-green-600 text-4xl mb-2">task_alt</span>
               <p className="font-bold text-green-800">Maximum photos uploaded!</p>
               <p className="text-xs text-green-700/80 mt-1">Remove an existing photo if you want to upload another.</p>

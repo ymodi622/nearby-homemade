@@ -78,20 +78,20 @@ const ProviderDetail = () => {
         }
       />
 
-      <main className="max-w-7xl w-full mx-auto px-6 md:px-8 py-12 space-y-16 flex-grow">
+      <main className="max-w-7xl w-full mx-auto px-6 md:px-8 py-12 space-y-16 grow">
         {isLoading && (
           <div className="space-y-8">
-            <div className="h-72 rounded-[2rem] bg-surface-container-low animate-pulse" />
+            <div className="h-72 rounded-4xl bg-surface-container-low animate-pulse" />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="h-80 rounded-[2rem] bg-surface-container-low animate-pulse" />
+                <div key={i} className="h-80 rounded-4xl bg-surface-container-low animate-pulse" />
               ))}
             </div>
           </div>
         )}
 
         {isError && (
-          <div className="rounded-[2rem] bg-red-50 border border-red-200 p-10 text-center max-w-xl mx-auto">
+          <div className="rounded-4xl bg-red-50 border border-red-200 p-10 text-center max-w-xl mx-auto">
             <span className="material-symbols-outlined text-5xl text-red-500 mb-3">storefront</span>
             <h2 className="text-2xl font-black text-red-900 mb-2">Kitchen not found</h2>
             <p className="text-sm text-red-700 mb-6">{error?.message || "This kitchen may be unavailable or pending verification."}</p>
@@ -108,7 +108,7 @@ const ProviderDetail = () => {
         {kitchen && (
           <>
             {/* Hero Section */}
-            <section className="relative overflow-hidden rounded-[2rem] bg-surface-container-low p-8 md:p-12">
+            <section className="relative overflow-hidden rounded-4xl bg-surface-container-low p-8 md:p-12">
               <div className="relative z-10">
                 <div className="flex flex-wrap items-center gap-3 mb-6">
                   <span className="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full text-xs font-bold tracking-wider uppercase flex items-center gap-2">
@@ -188,7 +188,7 @@ const ProviderDetail = () => {
               </div>
 
               {plans.length === 0 ? (
-                <div className="rounded-[2rem] bg-surface-container-low p-10 text-center text-on-surface-variant">
+                <div className="rounded-4xl bg-surface-container-low p-10 text-center text-on-surface-variant">
                   This kitchen has not published active meal plans yet.
                 </div>
               ) : (
@@ -204,7 +204,7 @@ const ProviderDetail = () => {
                           featured
                             ? "bg-primary text-on-primary shadow-xl"
                             : "bg-surface-container-lowest text-on-surface border border-outline-variant/10 shadow-sm hover:shadow-xl"
-                        } p-6 rounded-[2rem] relative overflow-hidden group cursor-pointer hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex flex-col`}
+                        } p-6 rounded-4xl relative overflow-hidden group cursor-pointer hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex flex-col`}
                       >
                         {plan.trialPricePaise !== null && (
                           <div
@@ -280,7 +280,7 @@ const ProviderDetail = () => {
 
             {/* Structured Trust Metrics */}
             {structuredEntries.length > 0 && (
-              <section className="bg-surface-container-low rounded-[2rem] p-10 space-y-8">
+              <section className="bg-surface-container-low rounded-4xl p-10 space-y-8">
                 <h2 className="text-3xl font-black">Verified Quality Breakdown</h2>
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
                   {structuredEntries.map(([metric, score]) => (

@@ -12,12 +12,12 @@ export const SmallCard = ({ id, img, name, rating, cuisine, dist, price, type, b
   return (
     <div
       onClick={() => navigate(constants.getKitchenRoute(id))}
-      className="group bg-surface-container-lowest rounded-[2rem] p-4 hover:bg-white transition-all cursor-pointer shadow-sm hover:shadow-[0_10px_30px_rgba(142,78,20,0.06)] active:scale-[0.98] border border-outline-variant/10 hover:border-primary/10"
+      className="group bg-surface-container-lowest rounded-4xl p-4 hover:bg-white transition-all cursor-pointer shadow-sm hover:shadow-[0_10px_30px_rgba(142,78,20,0.06)] active:scale-[0.98] border border-outline-variant/10 hover:border-primary/10"
     >
-      <div className="relative h-48 rounded-[1.5rem] overflow-hidden mb-4 bg-surface-container">
+      <div className="relative h-48 rounded-3xl overflow-hidden mb-4 bg-surface-container">
         <img className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt={name} src={img} />
         {/* Soft vignette overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
         {dist && (
           <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full text-[10px] font-black tracking-widest uppercase text-on-surface shadow-sm">
@@ -75,7 +75,7 @@ export const MediumCard = ({ id, img, name, rating, desc, match, tags = [], pric
           </div>
         )}
       </div>
-      <div className="lg:w-3/5 p-8 flex flex-col justify-between relative bg-gradient-to-r from-surface-container-lowest/50 to-transparent">
+      <div className="lg:w-3/5 p-8 flex flex-col justify-between relative bg-linear-to-r from-surface-container-lowest/50 to-transparent">
         <div>
           <div className="flex justify-between items-start mb-3">
             <h3 className="text-2xl font-bold font-headline text-on-surface group-hover:text-primary transition-colors leading-tight pr-4">{name}</h3>
@@ -128,9 +128,9 @@ export const LargeCard = ({ id, img, name, rating, reviews, quote }) => {
       onClick={() => navigate(constants.getKitchenRoute(id))}
       className="group bg-white/60 backdrop-blur-md p-6 rounded-[2.5rem] shadow-sm hover:shadow-xl border border-white flex gap-6 items-center cursor-pointer hover:-translate-y-1 hover:bg-white transition-all duration-300 active:scale-[0.98]"
     >
-      <div className="w-24 h-24 rounded-[1.5rem] overflow-hidden flex-shrink-0 shadow-inner relative">
+      <div className="w-24 h-24 rounded-3xl overflow-hidden shrink-0 shadow-inner relative">
         <img className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt={name} src={img} />
-        <div className="absolute inset-0 ring-1 ring-inset ring-black/10 rounded-[1.5rem]"></div>
+        <div className="absolute inset-0 ring-1 ring-inset ring-black/10 rounded-3xl"></div>
       </div>
       <div className="flex-1">
         <div className="flex justify-between items-start">

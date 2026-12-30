@@ -92,11 +92,11 @@ const Reviews = () => {
 
           {/* Reviews Feed */}
           {isLoading ? (
-            <div className="bg-white/80 rounded-[2rem] p-10 text-center text-on-surface-variant font-medium">
+            <div className="bg-white/80 rounded-4xl p-10 text-center text-on-surface-variant font-medium">
               Loading verified reviews...
             </div>
           ) : reviews.length === 0 ? (
-            <div className="bg-white/80 rounded-[2rem] p-12 text-center border border-white space-y-3">
+            <div className="bg-white/80 rounded-4xl p-12 text-center border border-white space-y-3">
               <span className="material-symbols-outlined text-5xl text-outline">reviews</span>
               <h3 className="text-xl font-bold font-headline">No verified reviews yet</h3>
               <p className="text-sm text-on-surface-variant max-w-md mx-auto">
@@ -108,7 +108,7 @@ const Reviews = () => {
               {reviews.map((review) => (
                 <article
                   key={review.id}
-                  className="bg-white/80 backdrop-blur-xl rounded-[2rem] p-6 border border-white shadow-warm-sm space-y-4"
+                  className="bg-white/80 backdrop-blur-xl rounded-4xl p-6 border border-white shadow-warm-sm space-y-4"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div>

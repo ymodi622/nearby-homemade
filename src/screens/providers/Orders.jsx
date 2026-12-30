@@ -179,7 +179,7 @@ const Orders = () => {
     return (
       <div
         key={order.id}
-        className="bg-white/90 rounded-[1.5rem] p-5 border border-outline-variant/15 flex flex-col md:flex-row md:items-center justify-between gap-4"
+        className="bg-white/90 rounded-3xl p-5 border border-outline-variant/15 flex flex-col md:flex-row md:items-center justify-between gap-4"
       >
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -345,7 +345,7 @@ const Orders = () => {
           )}
 
           {/* Aggregated Kitchen Prep Summary */}
-          <section className="bg-white/80 backdrop-blur-xl rounded-[2rem] p-6 md:p-8 border border-white shadow-sm">
+          <section className="bg-white/80 backdrop-blur-xl rounded-4xl p-6 md:p-8 border border-white shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
               <div>
                 <h2 className="text-xl font-black font-headline">Cooking Prep Totals</h2>
@@ -470,7 +470,7 @@ const Orders = () => {
           {isLoading ? (
             <p className="text-sm text-on-surface-variant">Loading prep sheet...</p>
           ) : orders.length === 0 ? (
-            <div className="bg-white/70 backdrop-blur-xl rounded-[2rem] p-12 text-center border border-outline-variant/20">
+            <div className="bg-white/70 backdrop-blur-xl rounded-4xl p-12 text-center border border-outline-variant/20">
               <span className="material-symbols-outlined text-5xl text-outline mb-3">receipt_long</span>
               <h2 className="text-xl font-bold font-headline">No {slot} orders scheduled for {date}</h2>
               <p className="text-sm text-on-surface-variant mt-1">
@@ -482,7 +482,7 @@ const Orders = () => {
               {dropClusters.map((cluster) => (
                 <div
                   key={cluster.clusterKey}
-                  className="bg-white/70 backdrop-blur-xl rounded-[2rem] p-6 border border-white shadow-sm space-y-4"
+                  className="bg-white/70 backdrop-blur-xl rounded-4xl p-6 border border-white shadow-sm space-y-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-outline-variant/15">
                     <div>
@@ -522,7 +522,7 @@ const Orders = () => {
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleConfirmDelivery}
-            className="bg-white rounded-[2rem] p-6 md:p-8 max-w-md w-full shadow-2xl space-y-5"
+            className="bg-white rounded-4xl p-6 md:p-8 max-w-md w-full shadow-2xl space-y-5"
           >
             <h3 className="text-xl font-black font-headline">Confirm Delivery</h3>
             <p className="text-xs text-on-surface-variant">

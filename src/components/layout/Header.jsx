@@ -105,7 +105,7 @@ const Header = ({
                         flex items-center gap-2 font-black px-5 py-2.5 rounded-full transition-all active:scale-95 text-xs uppercase tracking-wider
                         ${
                           action.variant === "primary"
-                            ? "bg-primary text-white shadow-warm-md hover:shadow-warm-lg hover:bg-primary/95 hover:translate-y-[-1px]"
+                            ? "bg-primary text-white shadow-warm-md hover:shadow-warm-lg hover:bg-primary/95 hover:-translate-y-px"
                             : action.variant === "outline"
                               ? "border-2 border-primary/80 text-primary hover:bg-primary/5"
                               : "text-primary hover:bg-primary/5 px-4"

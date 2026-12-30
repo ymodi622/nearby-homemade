@@ -221,7 +221,7 @@ const Review = () => {
             onSubmit={handleSubmit}
             className="relative bg-white rounded-[3rem] shadow-[0_40px_100px_rgba(142,78,20,0.08)] border border-[#8E4E14]/5 overflow-hidden"
           >
-            <div className="h-2 bg-gradient-to-r from-primary via-secondary to-primary-container" />
+            <div className="h-2 bg-linear-to-r from-primary via-secondary to-primary-container" />
 
             <div className="p-8 md:p-14 space-y-10">
               {unreviewedOrders.length > 1 && (
@@ -389,14 +389,14 @@ const Review = () => {
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   placeholder="Tell us about the taste, oiliness, rotis, packaging, or delivery punctuality..."
-                  className="w-full bg-[#FFF8F1] border-2 border-transparent rounded-[2rem] p-6 focus:border-primary/20 focus:bg-white outline-none transition-all font-medium placeholder:text-on-surface-variant/40"
+                  className="w-full bg-[#FFF8F1] border-2 border-transparent rounded-4xl p-6 focus:border-primary/20 focus:bg-white outline-none transition-all font-medium placeholder:text-on-surface-variant/40"
                 />
               </section>
 
               <button
                 type="submit"
                 disabled={submitting || activeOrder.hasReview}
-                className="w-full py-5 bg-primary text-white font-black text-lg rounded-[2rem] shadow-2xl shadow-primary/30 hover:scale-[1.01] active:scale-[0.98] disabled:opacity-50 transition-all flex items-center justify-center gap-3 group"
+                className="w-full py-5 bg-primary text-white font-black text-lg rounded-4xl shadow-2xl shadow-primary/30 hover:scale-[1.01] active:scale-[0.98] disabled:opacity-50 transition-all flex items-center justify-center gap-3 group"
               >
                 {submitting ? "Submitting Review..." : "Submit Verified Review"}
                 <span className="material-symbols-outlined font-black group-hover:translate-x-1 transition-transform">

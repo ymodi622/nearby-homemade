@@ -85,16 +85,16 @@ const PlanDescription = () => {
         }
       />
 
-      <main className="max-w-7xl w-full mx-auto px-6 md:px-8 py-12 flex-grow">
+      <main className="max-w-7xl w-full mx-auto px-6 md:px-8 py-12 grow">
         {isLoading && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-8 h-96 rounded-[2rem] bg-surface-container-low animate-pulse" />
-            <div className="lg:col-span-4 h-96 rounded-[2rem] bg-surface-container-low animate-pulse" />
+            <div className="lg:col-span-8 h-96 rounded-4xl bg-surface-container-low animate-pulse" />
+            <div className="lg:col-span-4 h-96 rounded-4xl bg-surface-container-low animate-pulse" />
           </div>
         )}
 
         {isError && (
-          <div className="rounded-[2rem] bg-red-50 border border-red-200 p-10 text-center max-w-xl mx-auto">
+          <div className="rounded-4xl bg-red-50 border border-red-200 p-10 text-center max-w-xl mx-auto">
             <h2 className="text-2xl font-black text-red-900 mb-2">Meal plan unavailable</h2>
             <p className="text-sm text-red-700 mb-6">{error?.message || "This plan could not be loaded."}</p>
             <button
@@ -111,11 +111,11 @@ const PlanDescription = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Left: Plan Details */}
             <div className="lg:col-span-8 space-y-10">
-              <section className="relative rounded-[2rem] overflow-hidden">
+              <section className="relative rounded-4xl overflow-hidden">
                 <div className="h-72 md:h-96 w-full overflow-hidden">
                   <img className="w-full h-full object-cover" src={planImg} alt={plan.title} />
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/25 to-transparent" />
                 <div className="absolute bottom-0 left-0 p-8">
                   {kitchen && (
                     <span className="inline-block mb-3 bg-white/20 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full border border-white/30">
@@ -137,7 +137,7 @@ const PlanDescription = () => {
                 ].map((stat) => (
                   <div
                     key={stat.label}
-                    className="bg-surface-container-lowest border border-outline-variant/20 rounded-[1.5rem] p-5 text-center space-y-2"
+                    className="bg-surface-container-lowest border border-outline-variant/20 rounded-3xl p-5 text-center space-y-2"
                   >
                     <span className="material-symbols-outlined text-primary text-2xl">{stat.icon}</span>
                     <p className="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">
@@ -149,7 +149,7 @@ const PlanDescription = () => {
               </section>
 
               {/* What's in Your Thali */}
-              <section className="bg-surface-container-lowest p-8 rounded-[2rem] border border-outline-variant/20 shadow-sm">
+              <section className="bg-surface-container-lowest p-8 rounded-4xl border border-outline-variant/20 shadow-sm">
                 <h2 className="text-xl font-black flex items-center gap-2 mb-6">
                   <span className="material-symbols-outlined text-primary">lunch_dining</span>
                   What&apos;s in Your Thali
@@ -173,7 +173,7 @@ const PlanDescription = () => {
 
               {/* Weekly Rotating Menu */}
               {plan.weeklyMenus?.length > 0 && (
-                <section className="bg-surface-container-lowest p-8 rounded-[2rem] border border-outline-variant/20 shadow-sm">
+                <section className="bg-surface-container-lowest p-8 rounded-4xl border border-outline-variant/20 shadow-sm">
                   <h2 className="text-xl font-black flex items-center gap-2 mb-6">
                     <span className="material-symbols-outlined text-primary">event_note</span>
                     Weekly Rotating Menu
@@ -199,7 +199,7 @@ const PlanDescription = () => {
 
               {/* Special Tags */}
               {plan.specialTags?.length > 0 && (
-                <section className="bg-surface-container-lowest p-8 rounded-[2rem] border border-outline-variant/20 shadow-sm">
+                <section className="bg-surface-container-lowest p-8 rounded-4xl border border-outline-variant/20 shadow-sm">
                   <h2 className="text-xl font-black flex items-center gap-2 mb-6">
                     <span className="material-symbols-outlined text-primary">star</span>
                     Special Tags & Lifestyle
@@ -221,7 +221,7 @@ const PlanDescription = () => {
             {/* Right: Sticky Purchase Panel */}
             <aside className="lg:col-span-4">
               <div className="sticky top-28 space-y-6">
-                <div className="bg-white rounded-[2rem] shadow-[0_30px_60px_rgba(0,0,0,0.07)] border border-outline-variant/10 overflow-hidden">
+                <div className="bg-white rounded-4xl shadow-[0_30px_60px_rgba(0,0,0,0.07)] border border-outline-variant/10 overflow-hidden">
                   <div className="bg-primary p-6 text-on-primary">
                     <h3 className="text-xl font-black">Subscribe or Try First</h3>
                     <p className="text-sm opacity-80 mt-1">Exact GST & total calculated at checkout</p>

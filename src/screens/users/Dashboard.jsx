@@ -341,7 +341,7 @@ const UserDashboard = () => {
 
       <Header navItems={[]} />
 
-      <main className="max-w-[1200px] w-full mx-auto px-6 md:px-10 pt-10 pb-24 relative z-10 flex-grow animate-[fade-in_0.5s_ease-out_forwards]">
+      <main className="max-w-300 w-full mx-auto px-6 md:px-10 pt-10 pb-24 relative z-10 grow animate-[fade-in_0.5s_ease-out_forwards]">
         {/* Dashboard Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
@@ -400,7 +400,7 @@ const UserDashboard = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-6 py-3 rounded-full font-bold uppercase tracking-widest text-xs transition-all flex-shrink-0 ${
+              className={`flex items-center gap-2 px-6 py-3 rounded-full font-bold uppercase tracking-widest text-xs transition-all shrink-0 ${
                 activeTab === tab.id
                   ? "bg-primary text-white shadow-lg shadow-primary/20"
                   : "bg-white/60 backdrop-blur-md text-on-surface-variant hover:bg-white hover:text-on-surface border border-outline-variant/10"
@@ -413,7 +413,7 @@ const UserDashboard = () => {
         </div>
 
         {/* Tab Content Area */}
-        <div className="bg-white/70 backdrop-blur-2xl rounded-[3rem] p-6 md:p-12 shadow-[0_20px_60px_rgba(142,78,20,0.05)] border border-white min-h-[500px]">
+        <div className="bg-white/70 backdrop-blur-2xl rounded-[3rem] p-6 md:p-12 shadow-[0_20px_60px_rgba(142,78,20,0.05)] border border-white min-h-125">
           {/* MY MEALS */}
           {activeTab === "meals" && (
             <div className="animate-[slide-up_0.4s_ease-out_forwards] space-y-10">
@@ -433,7 +433,7 @@ const UserDashboard = () => {
                 {subsLoading ? (
                   <p className="text-sm text-on-surface-variant">Loading your meals...</p>
                 ) : todayOrders.length === 0 ? (
-                  <div className="bg-surface-container-lowest rounded-[2rem] p-8 border border-outline-variant/15 text-center">
+                  <div className="bg-surface-container-lowest rounded-4xl p-8 border border-outline-variant/15 text-center">
                     <span className="material-symbols-outlined text-4xl text-outline mb-2">lunch_dining</span>
                     <p className="font-bold text-on-surface">No meals generated for today yet</p>
                     <p className="text-xs text-on-surface-variant mt-1">
@@ -450,7 +450,7 @@ const UserDashboard = () => {
                       return (
                         <div
                           key={order.id}
-                          className="bg-white p-6 rounded-[2rem] border border-outline-variant/15 shadow-sm space-y-5"
+                          className="bg-white p-6 rounded-4xl border border-outline-variant/15 shadow-sm space-y-5"
                         >
                           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div className="flex items-center gap-4">
@@ -557,7 +557,7 @@ const UserDashboard = () => {
               <section>
                 <h2 className="text-2xl font-black font-headline mb-5">My Subscriptions</h2>
                 {subscriptions.length === 0 ? (
-                  <div className="bg-white p-10 rounded-[2rem] border border-outline-variant/15 text-center">
+                  <div className="bg-white p-10 rounded-4xl border border-outline-variant/15 text-center">
                     <h3 className="text-lg font-bold font-headline mb-2">No active tiffin subscriptions yet</h3>
                     <p className="text-sm text-on-surface-variant mb-5">
                       Start with a 3-day paid trial from a verified homemaker near you.
@@ -582,7 +582,7 @@ const UserDashboard = () => {
                       return (
                         <div
                           key={sub.id}
-                          className="bg-white p-6 rounded-[2rem] border border-outline-variant/15 shadow-sm"
+                          className="bg-white p-6 rounded-4xl border border-outline-variant/15 shadow-sm"
                         >
                           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                             <div className="flex items-start gap-4">
@@ -756,7 +756,7 @@ const UserDashboard = () => {
                       key={pref.id}
                       type="button"
                       onClick={() => toggleDiet(pref.id)}
-                      className={`flex flex-col items-center justify-center p-6 rounded-[2rem] border-2 transition-all group ${
+                      className={`flex flex-col items-center justify-center p-6 rounded-4xl border-2 transition-all group ${
                         active
                           ? "border-primary bg-primary/5 text-primary shadow-sm"
                           : "border-outline-variant/10 bg-white text-on-surface-variant hover:border-primary/30"
@@ -780,7 +780,7 @@ const UserDashboard = () => {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-surface-container-lowest p-6 rounded-[2rem] border border-outline-variant/10">
+                <div className="bg-surface-container-lowest p-6 rounded-4xl border border-outline-variant/10">
                   <h3 className="font-bold font-headline mb-4">Spice Level</h3>
                   <div className="grid grid-cols-2 gap-2">
                     {SPICE_LEVELS.map((level) => (
@@ -800,7 +800,7 @@ const UserDashboard = () => {
                   </div>
                 </div>
 
-                <div className="bg-surface-container-lowest p-6 rounded-[2rem] border border-outline-variant/10">
+                <div className="bg-surface-container-lowest p-6 rounded-4xl border border-outline-variant/10">
                   <h3 className="font-bold font-headline mb-4">Oil Preference</h3>
                   <div className="flex flex-col gap-2">
                     {OIL_LEVELS.map((level) => (
@@ -829,7 +829,7 @@ const UserDashboard = () => {
                     body: { dietTypes, spiceLevel, oilLevel },
                   })
                 }
-                className="mt-8 bg-primary text-white px-8 py-4 rounded-[1.5rem] font-black tracking-widest uppercase text-xs shadow-lg shadow-primary/20 hover:opacity-90 disabled:opacity-50"
+                className="mt-8 bg-primary text-white px-8 py-4 rounded-3xl font-black tracking-widest uppercase text-xs shadow-lg shadow-primary/20 hover:opacity-90 disabled:opacity-50"
               >
                 {savePrefsMutation.isPending ? "Saving..." : "Save Taste Profile"}
               </button>
@@ -901,7 +901,7 @@ const UserDashboard = () => {
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleConfirmSkip}
-            className="bg-white rounded-[2rem] p-6 md:p-8 max-w-md w-full shadow-2xl space-y-5"
+            className="bg-white rounded-4xl p-6 md:p-8 max-w-md w-full shadow-2xl space-y-5"
           >
             <h3 className="text-xl font-black font-headline">Skip a Meal</h3>
             <p className="text-xs text-on-surface-variant">
@@ -1014,7 +1014,7 @@ const UserDashboard = () => {
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleConfirmPause}
-            className="bg-white rounded-[2rem] p-6 md:p-8 max-w-md w-full shadow-2xl space-y-5"
+            className="bg-white rounded-4xl p-6 md:p-8 max-w-md w-full shadow-2xl space-y-5"
           >
             <h3 className="text-xl font-black font-headline">Pause Subscription</h3>
             <div className="grid grid-cols-2 gap-2">
@@ -1125,7 +1125,7 @@ const UserDashboard = () => {
                 setFeedback({ type: "error", text: err?.message || "Could not submit issue report." });
               }
             }}
-            className="bg-white rounded-[2rem] p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-5"
+            className="bg-white rounded-4xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-5"
           >
             <div>
               <h3 className="text-xl font-black font-headline">Report Meal Issue</h3>

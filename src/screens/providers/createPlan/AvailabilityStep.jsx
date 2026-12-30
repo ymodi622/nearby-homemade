@@ -121,7 +121,7 @@ const AvailabilityStep = () => {
           <div className="p-8 border-2 border-dashed border-red-200 bg-red-50/30 rounded-[2.5rem] flex items-center justify-between">
             <div>
               <span className="font-black text-on-surface block mb-1">Temporary Pause</span>
-              <p className="text-[10px] text-on-surface-variant max-w-[180px]">Take this plan offline temporarily without deleting it.</p>
+              <p className="text-[10px] text-on-surface-variant max-w-45">Take this plan offline temporarily without deleting it.</p>
             </div>
             <button
               type="button"

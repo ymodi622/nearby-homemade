@@ -240,7 +240,7 @@ const Checkout = () => {
     return (
       <div className="bg-surface text-on-surface min-h-screen flex flex-col">
         <Header />
-        <main className="max-w-xl mx-auto px-6 py-24 text-center flex-grow">
+        <main className="max-w-xl mx-auto px-6 py-24 text-center grow">
           <span className="material-symbols-outlined text-5xl text-primary mb-4">shopping_bag</span>
           <h1 className="text-3xl font-black mb-2">No meal plan selected</h1>
           <p className="text-on-surface-variant mb-6">Choose a kitchen and meal plan first to see your server-verified quote.</p>
@@ -263,7 +263,7 @@ const Checkout = () => {
     return (
       <div className="bg-surface text-on-surface min-h-screen flex flex-col">
         <Header />
-        <main className="max-w-2xl w-full mx-auto px-6 py-16 flex-grow">
+        <main className="max-w-2xl w-full mx-auto px-6 py-16 grow">
           <div className="bg-surface-container-lowest border border-outline-variant/20 rounded-[2.5rem] p-8 md:p-12 text-center shadow-xl space-y-6">
             <div className="w-20 h-20 mx-auto rounded-full bg-secondary/15 text-secondary flex items-center justify-center">
               <span className="material-symbols-outlined text-5xl">check_circle</span>
@@ -343,12 +343,12 @@ const Checkout = () => {
         }
       />
 
-      <main className="max-w-6xl w-full mx-auto px-6 md:px-8 py-12 flex-grow">
+      <main className="max-w-6xl w-full mx-auto px-6 md:px-8 py-12 grow">
         <div className="flex flex-col lg:flex-row gap-12">
           {/* Left: Configuration & Delivery */}
-          <div className="flex-grow lg:w-2/3 space-y-10">
+          <div className="grow lg:w-2/3 space-y-10">
             {plan && (
-              <div className="bg-primary/5 border border-primary/10 rounded-[2rem] p-6 flex items-center gap-5">
+              <div className="bg-primary/5 border border-primary/10 rounded-4xl p-6 flex items-center gap-5">
                 <div className="w-16 h-16 rounded-2xl overflow-hidden shrink-0">
                   <img
                     src={plan.imageUrls?.[0] || MEDIA.THALI_NORTH}
@@ -399,7 +399,7 @@ const Checkout = () => {
                 <h2 className="text-2xl font-black tracking-tight">Schedule & Quantity</h2>
               </div>
 
-              <div className="bg-surface-container-lowest p-6 md:p-8 rounded-[2rem] border border-outline-variant/20 shadow-sm space-y-6">
+              <div className="bg-surface-container-lowest p-6 md:p-8 rounded-4xl border border-outline-variant/20 shadow-sm space-y-6">
                 {!isTrial && (
                   <div className="space-y-2">
                     <label className="text-xs font-black uppercase tracking-widest text-on-surface-variant">
@@ -533,7 +533,7 @@ const Checkout = () => {
                 {(showNewAddress || addresses.length === 0) && (
                   <form
                     onSubmit={handleSaveAddress}
-                    className="bg-surface-container-lowest p-6 rounded-[2rem] border border-outline-variant/20 space-y-4"
+                    className="bg-surface-container-lowest p-6 rounded-4xl border border-outline-variant/20 space-y-4"
                   >
                     <h4 className="font-black text-sm">Add Delivery Address</h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -585,7 +585,7 @@ const Checkout = () => {
 
           {/* Right: Server-Authoritative Order Summary */}
           <div className="lg:w-1/3">
-            <aside className="sticky top-28 bg-surface-container-lowest border border-outline-variant/20 rounded-[2rem] shadow-[0_30px_60px_rgba(0,0,0,0.07)] overflow-hidden">
+            <aside className="sticky top-28 bg-surface-container-lowest border border-outline-variant/20 rounded-4xl shadow-[0_30px_60px_rgba(0,0,0,0.07)] overflow-hidden">
               <div className="bg-primary p-6 text-on-primary">
                 <h3 className="text-xl font-black">Server-Verified Quote</h3>
                 <p className="text-xs opacity-85 mt-1">CGST Section 9(5) compliant breakdown</p>

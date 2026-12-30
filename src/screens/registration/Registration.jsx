@@ -88,9 +88,9 @@ const Signup = () => {
         <span className="material-symbols-outlined text-xl">arrow_back</span>
       </button>
 
-      <main className="relative z-10 w-full max-w-[500px] p-6 sm:p-10 md:p-12 mx-4 my-8 bg-surface/70 backdrop-blur-2xl rounded-[2.5rem] shadow-[0_30px_60px_rgba(142,78,20,0.15)] border border-white/50">
+      <main className="relative z-10 w-full max-w-125 p-6 sm:p-10 md:p-12 mx-4 my-8 bg-surface/70 backdrop-blur-2xl rounded-[2.5rem] shadow-[0_30px_60px_rgba(142,78,20,0.15)] border border-white/50">
         <div className="flex justify-center mb-6">
-          <div className="flex items-center justify-center w-14 h-14 bg-gradient-to-br from-primary to-primary-container rounded-2xl shadow-lg shadow-primary/20 transform rotate-3 hover:rotate-0 transition-transform duration-500">
+          <div className="flex items-center justify-center w-14 h-14 bg-linear-to-br from-primary to-primary-container rounded-2xl shadow-lg shadow-primary/20 transform rotate-3 hover:rotate-0 transition-transform duration-500">
             <span className="material-symbols-outlined text-white text-2xl font-light">restaurant</span>
           </div>
         </div>

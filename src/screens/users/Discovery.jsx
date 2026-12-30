@@ -190,8 +190,8 @@ const Discovery = () => {
           <h1 className="text-4xl font-extrabold tracking-tight mb-6 text-on-surface">
             Find your daily homemade tiffin
           </h1>
-          <div className="bg-surface-container-lowest rounded-[2rem] shadow-xl shadow-surface-container-high/40 flex items-center gap-3 border border-outline-variant/10 p-2">
-            <div className="flex-grow flex items-center px-4 gap-3">
+          <div className="bg-surface-container-lowest rounded-4xl shadow-xl shadow-surface-container-high/40 flex items-center gap-3 border border-outline-variant/10 p-2">
+            <div className="grow flex items-center px-4 gap-3">
               <span className="material-symbols-outlined text-on-surface-variant text-xl shrink-0">search</span>
               <input
                 className="w-full bg-transparent border-none outline-none focus:ring-0 text-on-surface placeholder:text-on-surface-variant/40 py-3.5 font-semibold text-base"
@@ -234,7 +234,7 @@ const Discovery = () => {
         </section>
 
         {/* Filter & Sort Controls */}
-        <section className="mb-12 bg-surface-container-lowest/90 backdrop-blur-md rounded-[2rem] p-4 md:p-5 border border-outline-variant/15 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <section className="mb-12 bg-surface-container-lowest/90 backdrop-blur-md rounded-4xl p-4 md:p-5 border border-outline-variant/15 shadow-sm flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">
             <select
               aria-label="Filter by diet"
@@ -319,7 +319,7 @@ const Discovery = () => {
 
         {/* Error State */}
         {isError && (
-          <div className="rounded-[2rem] bg-red-50 border border-red-200 p-8 text-center max-w-xl mx-auto">
+          <div className="rounded-4xl bg-red-50 border border-red-200 p-8 text-center max-w-xl mx-auto">
             <span className="material-symbols-outlined text-4xl text-red-500 mb-2">cloud_off</span>
             <h3 className="text-lg font-black text-red-800 mb-1">Could not load kitchens</h3>
             <p className="text-sm text-red-700 mb-4">{error?.message || "Please check your connection."}</p>

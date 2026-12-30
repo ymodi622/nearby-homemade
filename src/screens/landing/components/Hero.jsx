@@ -11,10 +11,10 @@ const Hero = () => {
       {/* Organic Background Elements */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
         <div
-          className="absolute -top-40 -right-40 w-[600px] h-[600px] bg-primary-container/30 rounded-full blur-[100px] opacity-70 animate-pulse"
+          className="absolute -top-40 -right-40 w-150 h-150 bg-primary-container/30 rounded-full blur-[100px] opacity-70 animate-pulse"
           style={{ animationDuration: "8s" }}
         ></div>
-        <div className="absolute top-40 -left-20 w-[400px] h-[400px] bg-secondary-container/20 rounded-full blur-[80px] opacity-60"></div>
+        <div className="absolute top-40 -left-20 w-100 h-100 bg-secondary-container/20 rounded-full blur-[80px] opacity-60"></div>
         {/* Grain overlay for texture */}
         <div className="absolute inset-0 opacity-[0.03] bg-texture-stardust mix-blend-overlay"></div>
       </div>
@@ -67,7 +67,7 @@ const Hero = () => {
               alt="Artisanal healthy tiffin meal with elegant lighting"
               src={MEDIA.HERO_THALI}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+            <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/10 to-transparent"></div>
 
             {/* Floating UI Element */}
             <div className="absolute bottom-8 left-8 right-8 bg-surface/90 backdrop-blur-xl p-5 rounded-2xl shadow-xl border border-white/20 transform -translate-y-2 group-hover:translate-y-0 transition-transform duration-500">

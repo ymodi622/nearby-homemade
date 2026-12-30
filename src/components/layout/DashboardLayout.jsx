@@ -32,9 +32,9 @@ const DashboardLayout = ({ children }) => {
       </div>
 
       {/* Desktop Sidebar Navigation */}
-      <aside className="hidden lg:flex flex-col w-[280px] h-screen sticky top-0 z-40 bg-surface-container-lowest/50 backdrop-blur-3xl border-r border-surface-dim/40 shadow-[10px_0_30px_rgba(142,78,20,0.02)]">
+      <aside className="hidden lg:flex flex-col w-70 h-screen sticky top-0 z-40 bg-surface-container-lowest/50 backdrop-blur-3xl border-r border-surface-dim/40 shadow-[10px_0_30px_rgba(142,78,20,0.02)]">
         <div className="p-8 pb-12 flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary-container rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
+          <div className="w-10 h-10 bg-linear-to-br from-primary to-primary-container rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
             <span className="material-symbols-outlined text-white text-xl font-light">local_dining</span>
           </div>
           <span className="text-2xl font-extrabold tracking-tight text-on-surface font-headline">TiffinAI</span>
@@ -103,7 +103,7 @@ const DashboardLayout = ({ children }) => {
 
       {/* Mobile Bottom Navigation (Dynamic Island Style) */}
       <nav className="lg:hidden fixed bottom-6 left-6 right-6 z-50">
-        <div className="bg-inverse-surface/90 backdrop-blur-2xl rounded-[2rem] p-2 flex justify-between items-center shadow-[0_20px_40px_rgba(0,0,0,0.2)] border border-white/10">
+        <div className="bg-inverse-surface/90 backdrop-blur-2xl rounded-4xl p-2 flex justify-between items-center shadow-[0_20px_40px_rgba(0,0,0,0.2)] border border-white/10">
           {navItems.map((item) => {
             const isActive = location.pathname.includes(item.route);
             return (
