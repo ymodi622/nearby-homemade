@@ -24,8 +24,12 @@ const constants = {
     providerPlans: `${apiUrl}/provider/plans`,
     adminProviders: `${apiUrl}/admin/providers`,
     discoveryKitchens: `${apiUrl}/discovery/kitchens`,
+    userPreferences: `${apiUrl}/users/me/preferences`,
+    userAddresses: `${apiUrl}/users/me/addresses`,
     checkoutQuote: `${apiUrl}/checkout/quote`,
     checkoutInitiate: `${apiUrl}/checkout/initiate`,
+    checkoutVerify: `${apiUrl}/checkout/verify`,
+    checkoutInvoice: (id) => `${apiUrl}/checkout/invoices/${id}`,
     subscriptionsMe: `${apiUrl}/subscriptions/me`,
     providerPrepSheet: `${apiUrl}/provider/prep-sheet`,
     reviews: `${apiUrl}/reviews`,
@@ -62,6 +66,7 @@ const constants = {
     changePassword: "/change-password",
   },
   getKitchenRoute: (id) => (id ? `/kitchens/${id}` : "/provider-details"),
+  getPlanRoute: (planId) => `/plan/${planId}`,
   components: {
     methods: [
       { value: "GET", label: "GET" },

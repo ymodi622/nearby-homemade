@@ -150,6 +150,8 @@ export const apiClient = {
  */
 export const queryKeys = {
   me: ["auth", "me"],
+  userPreferences: ["users", "me", "preferences"],
+  userAddresses: ["users", "me", "addresses"],
   providerMe: ["provider", "me"],
   providerPlans: ["provider", "plans"],
   providerPlan: (id) => ["provider", "plans", id],
