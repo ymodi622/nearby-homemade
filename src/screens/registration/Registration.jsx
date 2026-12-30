@@ -21,7 +21,7 @@ const Signup = () => {
         <div className="absolute top-[40%] right-[30%] w-[40%] h-[40%] bg-white/50 rounded-full blur-[100px] mix-blend-overlay"></div>
 
         {/* Subtle noise overlay for texture */}
-        <div className="absolute inset-0 opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] mix-blend-overlay"></div>
+        <div className="absolute inset-0 opacity-[0.03] bg-texture-stardust mix-blend-overlay"></div>
       </div>
 
       {/* Back to Home Navigation */}

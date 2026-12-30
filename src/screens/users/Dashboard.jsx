@@ -47,7 +47,7 @@ const UserDashboard = () => {
       <div className="fixed inset-0 z-0 pointer-events-none">
         <div className="absolute top-[-20%] right-[-10%] w-[50%] h-[50%] bg-secondary-container/20 rounded-full blur-[120px] mix-blend-multiply"></div>
         <div className="absolute bottom-[-10%] left-[-5%] w-[40%] h-[40%] bg-primary-container/20 rounded-full blur-[150px] mix-blend-multiply"></div>
-        <div className="absolute inset-0 opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] mix-blend-overlay"></div>
+        <div className="absolute inset-0 opacity-[0.03] bg-texture-stardust mix-blend-overlay"></div>
       </div>
 
       <Header navItems={[]} />

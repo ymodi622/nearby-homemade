@@ -13,7 +13,7 @@ const CTA = () => {
           <div className="absolute -top-[50%] -left-[10%] w-[80%] h-[150%] bg-primary/40 rounded-[100%] blur-[120px] mix-blend-screen transform rotate-12"></div>
           <div className="absolute -bottom-[50%] -right-[10%] w-[70%] h-[150%] bg-secondary/30 rounded-[100%] blur-[120px] mix-blend-screen transform -rotate-12"></div>
           {/* Subtle noise over the gradient */}
-          <div className="absolute inset-0 opacity-[0.05] bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
+          <div className="absolute inset-0 opacity-[0.05] bg-texture-stardust"></div>
         </div>
 
         <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center">

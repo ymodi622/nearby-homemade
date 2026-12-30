@@ -7,7 +7,7 @@ const FeaturesBento = () => {
         {/* Large Feature - Trust */}
         <div className="md:col-span-8 bg-surface-container rounded-[2.5rem] p-10 md:p-14 flex flex-col justify-end relative overflow-hidden group min-h-[400px]">
           {/* Subtle noise texture */}
-          <div className="absolute inset-0 opacity-[0.04] bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] pointer-events-none"></div>
+          <div className="absolute inset-0 opacity-[0.04] bg-texture-cubes pointer-events-none"></div>
 
           <div className="absolute top-0 right-0 p-8 transform group-hover:scale-110 transition-transform duration-700 ease-out">
             <span className="material-symbols-outlined text-[8rem] text-primary/10" style={{ fontVariationSettings: "'FILL' 1" }}>

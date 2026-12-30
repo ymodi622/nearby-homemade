@@ -5,7 +5,7 @@ const Process = () => {
   return (
     <section id="how-it-works" className="py-32 px-6 sm:px-12 lg:px-24 bg-surface-container-lowest relative overflow-hidden">
       {/* Decorative texture */}
-      <div className="absolute inset-0 opacity-[0.02] bg-[url('https://www.transparenttextures.com/patterns/cream-paper.png')] mix-blend-multiply pointer-events-none"></div>
+      <div className="absolute inset-0 opacity-[0.02] bg-texture-paper mix-blend-multiply pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="flex flex-col md:flex-row gap-16 md:gap-8 items-end mb-24">

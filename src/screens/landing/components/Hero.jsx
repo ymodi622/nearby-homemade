@@ -16,7 +16,7 @@ const Hero = () => {
         ></div>
         <div className="absolute top-40 -left-20 w-[400px] h-[400px] bg-secondary-container/20 rounded-full blur-[80px] opacity-60"></div>
         {/* Grain overlay for texture */}
-        <div className="absolute inset-0 opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] mix-blend-overlay"></div>
+        <div className="absolute inset-0 opacity-[0.03] bg-texture-stardust mix-blend-overlay"></div>
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-center">
@@ -88,7 +88,7 @@ const Hero = () => {
 
           {/* Decorative element */}
           <div
-            className="absolute -bottom-6 -right-6 w-32 h-32 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] opacity-20 rounded-full animate-spin-slow pointer-events-none"
+            className="absolute -bottom-6 -right-6 w-32 h-32 bg-texture-diamonds opacity-20 rounded-full animate-spin-slow pointer-events-none"
             style={{ animationDuration: "30s" }}
           ></div>
         </div>

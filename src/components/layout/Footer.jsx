@@ -41,7 +41,7 @@ const Footer = ({
   return (
     <footer className={`w-full bg-surface-container-low border-t border-outline-variant/20 relative overflow-hidden ${className}`}>
       {/* Editorial subtle paper texture overlay */}
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] bg-repeat opacity-[0.20] pointer-events-none"></div>
+      <div className="absolute inset-0 bg-texture-stardust bg-repeat opacity-[0.20] pointer-events-none"></div>
 
       <div className="max-w-6xl mx-auto px-6 md:px-12 py-16 md:py-20 relative z-10">
         {!isMinimal && (

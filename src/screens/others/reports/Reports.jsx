@@ -135,7 +135,7 @@ const Reports = () => {
 
         {/* TiffinScore Graphic */}
         <section className="md:col-span-2 xl:col-span-2 bg-inverse-surface text-inverse-on-surface p-8 md:p-12 rounded-[2.5rem] shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center gap-10">
-          <div className="absolute top-0 right-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-[0.05] pointer-events-none"></div>
+          <div className="absolute top-0 right-0 w-full h-full bg-texture-stardust opacity-[0.05] pointer-events-none"></div>
 
           <div className="relative z-10 w-40 h-40 shrink-0">
             {/* CSS Circular Progress Mockup */}
