@@ -55,7 +55,7 @@ const StepWizard = ({
         actions={headerActions || (onCancel ? [{ label: "Cancel", onClick: onCancel, variant: "text" }] : [])}
       />
 
-      <main className={`${maxContentWidth} mx-auto px-6 py-12 relative z-10 flex-grow w-full`}>
+      <main className={`${maxContentWidth} mx-auto px-6 py-12 relative z-10 grow w-full`}>
         {/* Step-by-Step Navigation */}
         {steps.length > 0 && (
           <div className="mb-16">
@@ -148,7 +148,7 @@ const StepWizard = ({
               disabled={disableNext}
               className="w-full sm:w-auto px-12 py-4 bg-primary text-white rounded-2xl font-black text-lg shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-3 disabled:opacity-50 disabled:pointer-events-none disabled:hover:scale-100 group overflow-hidden relative"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1s_infinite]"></div>
+              <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1s_infinite]"></div>
               {resolvedNextText}
               <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">{resolvedNextIcon}</span>
             </button>

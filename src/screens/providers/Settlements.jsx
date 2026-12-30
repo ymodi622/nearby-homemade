@@ -31,7 +31,7 @@ const Settlements = () => {
     <div className="min-h-screen bg-surface text-on-surface font-manrope selection:bg-primary/20 selection:text-primary relative overflow-hidden flex">
       <Sidebar navItems={PROVIDER_NAV_ITEMS} activeTab="settlements" onTabChange={(id) => handleProviderTabChange(navigate, id)} />
 
-      <main className="flex-1 w-full relative z-10 lg:pl-64 xl:pl-[280px]">
+      <main className="flex-1 w-full relative z-10 lg:pl-64 xl:pl-70">
         <div className="max-w-7xl mx-auto p-6 lg:p-10 space-y-8">
           <header className="pt-12 lg:pt-0 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
@@ -90,7 +90,7 @@ const Settlements = () => {
           </section>
 
           {/* Weekly Payouts Table */}
-          <section className="bg-white/80 backdrop-blur-xl rounded-[2rem] border border-white shadow-warm-sm overflow-hidden">
+          <section className="bg-white/80 backdrop-blur-xl rounded-4xl border border-white shadow-warm-sm overflow-hidden">
             <div className="p-6 border-b border-outline-variant/10 flex items-center justify-between">
               <h2 className="text-lg font-extrabold font-headline">Weekly Settlement Batches</h2>
               <span className="text-xs font-bold text-on-surface-variant">CGST Sec 9(5) Compliant</span>

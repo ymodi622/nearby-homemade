@@ -111,7 +111,7 @@ const Login = () => {
 
       <main className="relative z-10 w-full max-w-[480px] p-6 sm:p-10 md:p-12 mx-4 bg-surface/70 backdrop-blur-2xl rounded-[2.5rem] shadow-[0_30px_60px_rgba(142,78,20,0.15)] border border-white/50">
         <div className="flex justify-center mb-8">
-          <div className="flex items-center justify-center w-16 h-16 bg-gradient-to-br from-primary to-primary-container rounded-2xl shadow-lg shadow-primary/20 transform rotate-3 hover:rotate-0 transition-transform duration-500">
+          <div className="flex items-center justify-center w-16 h-16 bg-linear-to-br from-primary to-primary-container rounded-2xl shadow-lg shadow-primary/20 transform rotate-3 hover:rotate-0 transition-transform duration-500">
             <span className="material-symbols-outlined text-white text-3xl font-light">local_dining</span>
           </div>
         </div>

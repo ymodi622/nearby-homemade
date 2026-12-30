@@ -126,7 +126,7 @@ const MenuManagement = () => {
 
       <Sidebar navItems={PROVIDER_NAV_ITEMS} activeTab="menu" onTabChange={(id) => handleProviderTabChange(navigate, id)} />
 
-      <main className="flex-1 w-full relative z-10 lg:pl-64 xl:pl-[280px]">
+      <main className="flex-1 w-full relative z-10 lg:pl-64 xl:pl-70">
         <div className="max-w-7xl mx-auto p-6 lg:p-10 space-y-12">
           <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 pt-12 lg:pt-0">
             <div>
@@ -262,7 +262,7 @@ const MenuManagement = () => {
                   onClick={() => navigate(constants.route.createPlan)}
                   className="bg-white/40 backdrop-blur-xl rounded-[2.5rem] border-2 border-dashed border-outline-variant/40 flex flex-col items-center justify-center p-12 hover:bg-white/80 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5 transition-all gap-4 group min-h-[360px]"
                 >
-                  <div className="w-20 h-20 rounded-[1.5rem] bg-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform border border-primary/10">
+                  <div className="w-20 h-20 rounded-3xl bg-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform border border-primary/10">
                     <span className="material-symbols-outlined text-primary text-4xl">add</span>
                   </div>
                   <div className="text-center">
@@ -279,7 +279,7 @@ const MenuManagement = () => {
             <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               <form
                 onSubmit={handleSaveCapacity}
-                className="lg:col-span-6 bg-white/80 backdrop-blur-xl rounded-[2rem] p-6 sm:p-8 border border-white shadow-sm space-y-5"
+                className="lg:col-span-6 bg-white/80 backdrop-blur-xl rounded-4xl p-6 sm:p-8 border border-white shadow-sm space-y-5"
               >
                 <div className="flex items-center justify-between">
                   <h2 className="text-xl font-extrabold flex items-center gap-2">
@@ -369,7 +369,7 @@ const MenuManagement = () => {
                 </button>
               </form>
 
-              <div className="lg:col-span-6 bg-white/80 backdrop-blur-xl rounded-[2rem] p-6 sm:p-8 border border-white shadow-sm space-y-5">
+              <div className="lg:col-span-6 bg-white/80 backdrop-blur-xl rounded-4xl p-6 sm:p-8 border border-white shadow-sm space-y-5">
                 <h2 className="text-xl font-extrabold flex items-center gap-2">
                   <span className="material-symbols-outlined text-primary">event_busy</span>
                   Kitchen Holidays / Off-Days

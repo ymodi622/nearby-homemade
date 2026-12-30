@@ -176,7 +176,7 @@ const Onboarding = () => {
               </div>
             </div>
 
-            <div className="bg-surface-container-lowest p-6 rounded-[2rem] border border-outline-variant/20 shadow-sm space-y-4">
+            <div className="bg-surface-container-lowest p-6 rounded-4xl border border-outline-variant/20 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <h4 className="text-sm font-black flex items-center gap-2">
                   <span className="material-symbols-outlined text-primary">location_on</span>
@@ -242,7 +242,7 @@ const Onboarding = () => {
       case "diet":
         return (
           <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4">
-            <div className="bg-surface-container-lowest p-8 rounded-[2rem] border border-outline-variant/20 shadow-sm">
+            <div className="bg-surface-container-lowest p-8 rounded-4xl border border-outline-variant/20 shadow-sm">
               <h4 className="text-lg font-black flex items-center gap-2 mb-6">
                 <span className="material-symbols-outlined text-primary">nutrition</span>
                 Dietary Preference
@@ -274,7 +274,7 @@ const Onboarding = () => {
               </div>
             </div>
 
-            <div className="bg-surface-container-lowest p-8 rounded-[2rem] border border-outline-variant/20 shadow-sm">
+            <div className="bg-surface-container-lowest p-8 rounded-4xl border border-outline-variant/20 shadow-sm">
               <h4 className="text-lg font-black flex items-center gap-2 mb-6">
                 <span className="material-symbols-outlined text-primary">restaurant_menu</span>
                 Cuisine Preference
@@ -419,7 +419,7 @@ const Onboarding = () => {
               </div>
             </div>
 
-            <div className="bg-surface-container-lowest p-8 rounded-[2rem] border border-outline-variant/20 shadow-sm">
+            <div className="bg-surface-container-lowest p-8 rounded-4xl border border-outline-variant/20 shadow-sm">
               <h4 className="text-lg font-black flex items-center gap-2 mb-6">
                 <span className="material-symbols-outlined text-primary">lunch_dining</span>
                 Meal Type

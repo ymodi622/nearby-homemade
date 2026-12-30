@@ -53,7 +53,7 @@ const FeaturesBento = () => {
 
         {/* Wide Feature - Sustainability */}
         <div className="md:col-span-7 bg-on-surface rounded-[2.5rem] p-10 md:p-14 flex flex-col sm:flex-row items-center justify-between group relative overflow-hidden min-h-[300px] md:min-h-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-on-surface to-inverse-surface z-0"></div>
+          <div className="absolute inset-0 bg-linear-to-br from-on-surface to-inverse-surface z-0"></div>
 
           <div className="relative z-10 sm:max-w-[60%]">
             <h3 className="text-3xl font-bold text-surface mb-4 font-headline leading-tight">Sustainable &amp; Honest</h3>

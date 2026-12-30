@@ -34,8 +34,8 @@ const ProviderProfile = () => {
         onTabChange={(id) => handleProviderTabChange(navigate, id)}
       />
 
-      <main className="flex-1 w-full relative z-10 lg:pl-64 xl:pl-[280px] flex flex-col">
-        <div className="max-w-4xl mx-auto w-full p-6 lg:p-10 flex-grow flex flex-col">
+      <main className="flex-1 w-full relative z-10 lg:pl-64 xl:pl-70 flex flex-col">
+        <div className="max-w-4xl mx-auto w-full p-6 lg:p-10 grow flex flex-col">
           <header className="mb-12 pt-12 lg:pt-0">
             <h1 className="text-4xl lg:text-5xl font-extrabold tracking-tight text-on-surface font-headline mb-3">
               Kitchen <span className="italic font-serif text-primary">Profile</span>

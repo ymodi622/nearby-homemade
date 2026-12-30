@@ -94,7 +94,7 @@ const Settings = () => {
               Security
             </h2>
 
-            <div className="flex flex-col md:flex-row justify-between items-center gap-6 p-6 bg-surface-container-lowest rounded-[2rem] border border-outline-variant/20 shadow-sm">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-6 p-6 bg-surface-container-lowest rounded-4xl border border-outline-variant/20 shadow-sm">
               <div>
                 <h3 className="font-bold text-lg">Password</h3>
                 <p className="text-sm text-on-surface-variant mt-1">Last changed 3 months ago</p>
@@ -104,7 +104,7 @@ const Settings = () => {
               </button>
             </div>
 
-            <div className="flex flex-col md:flex-row justify-between items-center gap-6 p-6 mt-4 bg-surface-container-lowest rounded-[2rem] border border-outline-variant/20 shadow-sm">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-6 p-6 mt-4 bg-surface-container-lowest rounded-4xl border border-outline-variant/20 shadow-sm">
               <div>
                 <h3 className="font-bold text-lg">Two-Factor Auth</h3>
                 <p className="text-sm text-on-surface-variant mt-1">Add an extra layer of security</p>

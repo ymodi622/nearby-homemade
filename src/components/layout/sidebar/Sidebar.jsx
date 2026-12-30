@@ -67,7 +67,7 @@ const Sidebar = ({
 
         {/* Logo Section */}
         <div className="px-8 pb-12 flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary-container rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
+          <div className="w-10 h-10 bg-linear-to-br from-primary to-primary-container rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
             <span className="material-symbols-outlined text-white text-xl font-light">local_dining</span>
           </div>
           <div>

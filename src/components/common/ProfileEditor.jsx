@@ -36,7 +36,7 @@ const ProfileEditor = ({
   };
 
   return (
-    <div className="w-full max-w-4xl bg-surface-container-lowest rounded-[2rem] premium-shadow border border-outline-variant/10 overflow-hidden">
+    <div className="w-full max-w-4xl bg-surface-container-lowest rounded-4xl premium-shadow border border-outline-variant/10 overflow-hidden">
       <div className="p-8 md:p-12">
         <div className="flex justify-between items-center mb-10">
           <div>

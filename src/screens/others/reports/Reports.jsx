@@ -23,7 +23,7 @@ const Reports = () => {
       {/* Editorial Bento Grid for Data */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
         {/* Main Highlight Stat */}
-        <section className="xl:col-span-2 bg-gradient-to-br from-primary to-primary-container text-white p-8 md:p-12 rounded-[2.5rem] shadow-xl shadow-primary/20 relative overflow-hidden group">
+        <section className="xl:col-span-2 bg-linear-to-br from-primary to-primary-container text-white p-8 md:p-12 rounded-[2.5rem] shadow-xl shadow-primary/20 relative overflow-hidden group">
           <div className="absolute top-[-20%] right-[-10%] w-[60%] h-[60%] bg-white/10 rounded-full blur-[80px] group-hover:scale-110 transition-transform duration-1000"></div>
 
           <div className="relative z-10 flex flex-col h-full justify-between">
@@ -116,7 +116,7 @@ const Reports = () => {
             ].map((provider, i) => (
               <div
                 key={i}
-                className="flex items-center gap-4 p-4 rounded-[1.5rem] hover:bg-surface-container-low transition-colors cursor-pointer group"
+                className="flex items-center gap-4 p-4 rounded-3xl hover:bg-surface-container-low transition-colors cursor-pointer group"
               >
                 <div className="w-12 h-12 rounded-[1rem] bg-surface-container-high text-primary font-bold font-headline flex items-center justify-center border border-outline-variant/20 shadow-sm group-hover:scale-110 transition-transform">
                   {provider.initial}

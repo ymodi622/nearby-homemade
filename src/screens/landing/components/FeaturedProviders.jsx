@@ -24,7 +24,7 @@ const FeaturedProviders = () => {
         {featuredProviders.map((provider) => (
           <div
             key={provider.name}
-            className="group bg-surface rounded-[2rem] overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 border border-surface-container-high relative flex flex-col h-full"
+            className="group bg-surface rounded-4xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 border border-surface-container-high relative flex flex-col h-full"
           >
             <div className="relative h-64 overflow-hidden">
               <img
@@ -32,7 +32,7 @@ const FeaturedProviders = () => {
                 alt={provider.name}
                 src={provider.img}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-80"></div>
+              <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent opacity-80"></div>
 
               {/* Floating Badge */}
               <div className="absolute top-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-1 shadow-lg">
@@ -43,7 +43,7 @@ const FeaturedProviders = () => {
               </div>
             </div>
 
-            <div className="p-8 flex flex-col flex-1 bg-gradient-to-b from-surface to-surface-container-lowest">
+            <div className="p-8 flex flex-col flex-1 bg-linear-to-b from-surface to-surface-container-lowest">
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="material-symbols-outlined text-primary text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>

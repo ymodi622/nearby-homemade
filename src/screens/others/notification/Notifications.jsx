@@ -94,7 +94,7 @@ const Notifications = () => {
       </header>
 
       {/* Channel Preferences Card */}
-      <section className="bg-white/80 backdrop-blur-md rounded-[2rem] p-6 border border-white shadow-sm space-y-4">
+      <section className="bg-white/80 backdrop-blur-md rounded-4xl p-6 border border-white shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-extrabold font-headline">Notification Channels</h2>
@@ -164,7 +164,7 @@ const Notifications = () => {
                   if (!notif.isRead) handleMarkRead(notif.id);
                   if (actionUrl) navigate(actionUrl);
                 }}
-                className="group relative bg-white/85 backdrop-blur-md p-6 rounded-[2rem] shadow-sm hover:shadow-[0_15px_30px_rgba(142,78,20,0.08)] transition-all border border-white flex flex-col sm:flex-row gap-5 items-start cursor-pointer"
+                className="group relative bg-white/85 backdrop-blur-md p-6 rounded-4xl shadow-sm hover:shadow-[0_15px_30px_rgba(142,78,20,0.08)] transition-all border border-white flex flex-col sm:flex-row gap-5 items-start cursor-pointer"
               >
                 {!notif.isRead && (
                   <div className="absolute top-6 right-6 flex items-center justify-center">
