@@ -48,7 +48,7 @@ const MediaStep = () => {
               No photos uploaded yet.
             </div>
           ) : (
-            <div className="space-y-3 max-h-[400px] overflow-y-auto pr-2">
+            <div className="space-y-3 max-h-100 overflow-y-auto pr-2">
               {uploadedImages.map((img, idx) => (
                 <div
                   key={idx}
@@ -77,7 +77,7 @@ const MediaStep = () => {
         </div>
 
         <div className="space-y-4">
-          <h4 className="text-xs font-black uppercase tracking-widest text-on-surface-variant ml-1 font-medium">Upload Area</h4>
+          <h4 className="text-xs font-black uppercase tracking-widest text-on-surface-variant ml-1">Upload Area</h4>
           {uploadedImages.length < MAX_IMAGES ? (
             <label className="relative flex flex-col items-center justify-center p-10 bg-surface-container-low border-2 border-dashed border-outline-variant/30 hover:border-primary/40 rounded-4xl cursor-pointer transition-all min-h-55 text-center">
               <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />

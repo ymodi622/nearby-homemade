@@ -31,7 +31,7 @@ const Hero = () => {
             Find{" "}
             <span className="relative inline-block">
               <span className="relative z-10 text-primary italic font-serif">Homemade</span>
-              <span className="absolute bottom-2 left-0 w-full h-4 bg-primary-container/40 -z-0 -rotate-2 transform"></span>
+              <span className="absolute bottom-2 left-0 w-full h-4 bg-primary-container/40 z-0 -rotate-2 transform"></span>
             </span>{" "}
             <br />
             Tiffin That Matches You.
@@ -61,7 +61,7 @@ const Hero = () => {
 
         {/* Visual Composition */}
         <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
-          <div className="relative w-full max-w-lg aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-700 ease-in-out border border-surface-container-high/50">
+          <div className="relative w-full max-w-lg aspect-4/5 rounded-[2.5rem] overflow-hidden shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-700 ease-in-out border border-surface-container-high/50">
             <img
               className="w-full h-full object-cover"
               alt="Artisanal healthy tiffin meal with elegant lighting"
